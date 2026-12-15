@@ -26,7 +26,10 @@ class HeaderDiscoveryReroll extends StatelessWidget {
       padding: EdgeInsets.only(left: 8.r),
       child: GamepadControl(
         label: AppLocale.discoveryReroll.getString(context),
-        iconPath: GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_X_button.png'),
+        iconPath: GamepadGlyphAssets.of(
+          context,
+          'assets/images/gamepad/Xbox_X_button.png',
+        ),
         onTap: () {
           SfxService().playNavSound();
           // Fires the focused section's re-roll on the live board. Null when

@@ -22,6 +22,7 @@ import 'package:neostation/widgets/neosync_logo.dart';
 
 import '../../app_screen.dart';
 import 'neo_sync_dialogs.dart';
+
 import 'package:neostation/widgets/gamepad_glyph.dart';
 
 /// Region the gamepad focus currently lives in, mirroring the search tab.
@@ -1257,7 +1258,10 @@ class _SaveListViewState extends State<SaveListView> {
               : _refreshCompleted
               ? AppLocale.refreshed.getString(context)
               : AppLocale.refresh.getString(context),
-          iconPath: GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_X_button.png'),
+          iconPath: GamepadGlyphAssets.of(
+            context,
+            'assets/images/gamepad/Xbox_X_button.png',
+          ),
           onTap: (_isRefreshingOnlineFiles || _refreshCompleted)
               ? null
               : () => _refreshOnlineFiles(),
@@ -1275,7 +1279,10 @@ class _SaveListViewState extends State<SaveListView> {
         SizedBox(width: 8.r),
         GamepadControl(
           label: AppLocale.back.getString(context),
-          iconPath: GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_B_button.png'),
+          iconPath: GamepadGlyphAssets.of(
+            context,
+            'assets/images/gamepad/Xbox_B_button.png',
+          ),
           onTap: () => widget.onBack(),
           textColor: theme.colorScheme.onTertiary,
           backgroundColor: theme.colorScheme.tertiary,

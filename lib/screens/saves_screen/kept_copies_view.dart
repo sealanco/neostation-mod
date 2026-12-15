@@ -534,7 +534,10 @@ class _KeptCopiesViewState extends State<KeptCopiesView> {
       children: [
         GamepadControl(
           label: AppLocale.keptCopyRestore.getString(context),
-          iconPath: GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_A_button.png'),
+          iconPath: GamepadGlyphAssets.of(
+            context,
+            'assets/images/gamepad/Xbox_A_button.png',
+          ),
           onTap: canRestore ? _restore : null,
           textColor: theme.colorScheme.onTertiaryFixed,
           backgroundColor: theme.colorScheme.tertiaryFixed,
@@ -542,7 +545,10 @@ class _KeptCopiesViewState extends State<KeptCopiesView> {
         SizedBox(width: 8.r),
         GamepadControl(
           label: AppLocale.delete.getString(context),
-          iconPath: GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_X_button.png'),
+          iconPath: GamepadGlyphAssets.of(
+            context,
+            'assets/images/gamepad/Xbox_X_button.png',
+          ),
           onTap: canDelete ? _delete : null,
           textColor: theme.colorScheme.onTertiaryFixed,
           backgroundColor: theme.colorScheme.tertiaryFixed,

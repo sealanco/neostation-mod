@@ -32,7 +32,10 @@ class DpadGlyph extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // Watch setting so toggling PS5 glyphs triggers a reactive rebuild.
-    Provider.of<SqliteConfigProvider?>(context, listen: true)?.usePs5ButtonGlyphs;
+    Provider.of<SqliteConfigProvider?>(
+      context,
+      listen: true,
+    )?.usePs5ButtonGlyphs;
 
     final double dimension = size ?? 22.r;
     final scheme = Theme.of(context).colorScheme;

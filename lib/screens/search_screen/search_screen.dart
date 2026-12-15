@@ -1628,7 +1628,10 @@ class _SearchScreenState extends State<SearchScreen> {
           ),
           SizedBox(width: 8.r),
           GamepadControl(
-            iconPath: GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_B_button.png'),
+            iconPath: GamepadGlyphAssets.of(
+              context,
+              'assets/images/gamepad/Xbox_B_button.png',
+            ),
             label: AppLocale.back.getString(context),
             backgroundColor: scheme.tertiary,
             textColor: scheme.onTertiary,

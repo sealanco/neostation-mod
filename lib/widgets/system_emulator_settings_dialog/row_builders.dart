@@ -683,7 +683,10 @@ extension _RowBuilders on _SystemEmulatorSettingsDialogState {
                                       height: 12.r,
                                       width: 12.r,
                                       child: Image.asset(
-                                        GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_A_button.png'),
+                                        GamepadGlyphAssets.of(
+                                          context,
+                                          'assets/images/gamepad/Xbox_A_button.png',
+                                        ),
                                         color: Theme.of(context)
                                             .colorScheme
                                             .onSurface,
@@ -974,7 +977,10 @@ extension _RowBuilders on _SystemEmulatorSettingsDialogState {
                                   height: 12.r,
                                   width: 12.r,
                                   child: Image.asset(
-                                    GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_A_button.png'),
+                                    GamepadGlyphAssets.of(
+                                      context,
+                                      'assets/images/gamepad/Xbox_A_button.png',
+                                    ),
                                     color: theme.colorScheme.onTertiary,
                                     colorBlendMode: BlendMode.srcIn,
                                   ),

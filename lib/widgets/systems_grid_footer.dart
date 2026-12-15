@@ -6,6 +6,7 @@ import 'package:neostation/models/my_systems.dart';
 
 import 'core_footer.dart';
 import 'footer_label_pill.dart';
+
 import 'package:neostation/widgets/gamepad_glyph.dart';
 
 /// Unified footer for the systems grid
@@ -76,7 +77,10 @@ class SystemsGridFooter extends CoreFooter {
         label: system.isGame
             ? AppLocale.play.getString(context)
             : AppLocale.enter.getString(context),
-        iconPath: GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_A_button.png'),
+        iconPath: GamepadGlyphAssets.of(
+          context,
+          'assets/images/gamepad/Xbox_A_button.png',
+        ),
         onTap: onEnter,
         textColor: theme.colorScheme.onTertiary,
         backgroundColor: theme.colorScheme.tertiary,

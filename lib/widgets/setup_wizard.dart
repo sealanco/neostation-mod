@@ -31,6 +31,7 @@ import '../widgets/info_dialog.dart';
 import '../utils/rom_folder_path.dart';
 import 'core_footer.dart';
 import '../models/secondary_display_state.dart';
+
 import 'package:neostation/widgets/gamepad_glyph.dart';
 
 /// Initial configuration wizard for the first time the app is opened
@@ -1785,7 +1786,10 @@ class _SetupWizardState extends State<SetupWizard> with WidgetsBindingObserver {
               ),
             // Next once the scan completes; Retry if it stopped with an error
             GamepadControl(
-              iconPath: GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_A_button.png'),
+              iconPath: GamepadGlyphAssets.of(
+                context,
+                'assets/images/gamepad/Xbox_A_button.png',
+              ),
               label: failed
                   ? AppLocale.retry.getString(context)
                   : AppLocale.next.getString(context),
@@ -1841,7 +1845,10 @@ class _SetupWizardState extends State<SetupWizard> with WidgetsBindingObserver {
             ),
           // Main action button
           GamepadControl(
-            iconPath: GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_A_button.png'),
+            iconPath: GamepadGlyphAssets.of(
+              context,
+              'assets/images/gamepad/Xbox_A_button.png',
+            ),
             label: _getButtonText(),
             onTap:
                 (_isSelectingFolder ||
@@ -1876,7 +1883,10 @@ class _SetupWizardState extends State<SetupWizard> with WidgetsBindingObserver {
 
   /// Back (B): to the previous step.
   Widget _backButton(ThemeData theme) => GamepadControl(
-    iconPath: GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_B_button.png'),
+    iconPath: GamepadGlyphAssets.of(
+      context,
+      'assets/images/gamepad/Xbox_B_button.png',
+    ),
     label: AppLocale.back.getString(context),
     onTap: _handleBack,
     backgroundColor: theme.colorScheme.tertiaryFixed,

@@ -292,8 +292,7 @@ const Map<String, dynamic> appLocaleJa = {
   AppLocale.use12HourClock: '12時間表示',
   AppLocale.use12HourClockSubtitle: '24時間表示ではなく、AM/PM付きの12時間表示で時刻を表示します',
   AppLocale.usePs5ButtonGlyphs: 'Use PlayStation Button Prompts',
-  AppLocale.usePs5ButtonGlyphsSubtitle:
-      'Show PlayStation button icons (Cross, Circle, Square, Triangle) instead of Xbox prompts',
+  AppLocale.usePs5ButtonGlyphsSubtitle: 'Show PlayStation button icons (Cross, Circle, Square, Triangle) instead of Xbox prompts',
   AppLocale.showAchievementsBadge: '実績バッジ',
   AppLocale.showAchievementsBadgeSubtitle:
       'RetroAchievements と一致したゲームに実績数を表示します',

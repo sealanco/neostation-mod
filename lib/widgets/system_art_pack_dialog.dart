@@ -433,7 +433,10 @@ class _SystemArtPackDialogState extends State<SystemArtPackDialog> {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           GamepadControl(
-            iconPath: GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_A_button.png'),
+            iconPath: GamepadGlyphAssets.of(
+              context,
+              'assets/images/gamepad/Xbox_A_button.png',
+            ),
             label: (isActive ? AppLocale.systemArtApplied : AppLocale.apply)
                 .getString(context),
             onTap: busy ? null : _apply,
@@ -444,7 +447,10 @@ class _SystemArtPackDialogState extends State<SystemArtPackDialog> {
           if (widget.pack.donationUrl.isNotEmpty) ...[
             SizedBox(width: 8.r),
             GamepadControl(
-              iconPath: GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_X_button.png'),
+              iconPath: GamepadGlyphAssets.of(
+                context,
+                'assets/images/gamepad/Xbox_X_button.png',
+              ),
               label: AppLocale.systemArtSupport.getString(context),
               onTap: _openSupport,
               backgroundColor: scheme.tertiaryFixed,
@@ -453,7 +459,10 @@ class _SystemArtPackDialogState extends State<SystemArtPackDialog> {
           ],
           SizedBox(width: 8.r),
           GamepadControl(
-            iconPath: GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_B_button.png'),
+            iconPath: GamepadGlyphAssets.of(
+              context,
+              'assets/images/gamepad/Xbox_B_button.png',
+            ),
             label: AppLocale.close.getString(context),
             onTap: () => Navigator.of(context).maybePop(),
             backgroundColor: scheme.tertiaryFixed,

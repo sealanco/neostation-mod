@@ -13,6 +13,7 @@ import '../services/systems_update_service.dart';
 import '../data/datasources/sqlite_service.dart';
 import 'custom_notification.dart';
 import 'core_footer.dart';
+
 import 'package:neostation/widgets/gamepad_glyph.dart';
 
 /// Signature of [SystemsUpdateService.checkAndUpdate], so tests can drive the
@@ -266,8 +267,10 @@ class _SystemsUpdateDialogState extends State<SystemsUpdateDialog> {
                             if (!_isSyncing) ...[
                               SizedBox(height: 12.r),
                               GamepadControl(
-                                iconPath:
-                                    GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_B_button.png'),
+                                iconPath: GamepadGlyphAssets.of(
+                                  context,
+                                  'assets/images/gamepad/Xbox_B_button.png',
+                                ),
                                 label: AppLocale.cancel.getString(context),
                                 onTap: _cancelRequested ? null : _requestCancel,
                                 backgroundColor: theme.colorScheme.tertiary,
@@ -281,8 +284,10 @@ class _SystemsUpdateDialogState extends State<SystemsUpdateDialog> {
                           children: [
                             Expanded(
                               child: GamepadControl(
-                                iconPath:
-                                    GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_B_button.png'),
+                                iconPath: GamepadGlyphAssets.of(
+                                  context,
+                                  'assets/images/gamepad/Xbox_B_button.png',
+                                ),
                                 label: AppLocale.updateLater.getString(context),
                                 onTap: () => Navigator.of(context).pop(false),
                                 backgroundColor: theme.colorScheme.tertiary,
@@ -293,8 +298,10 @@ class _SystemsUpdateDialogState extends State<SystemsUpdateDialog> {
                             Expanded(
                               flex: 2,
                               child: GamepadControl(
-                                iconPath:
-                                    GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_A_button.png'),
+                                iconPath: GamepadGlyphAssets.of(
+                                  context,
+                                  'assets/images/gamepad/Xbox_A_button.png',
+                                ),
                                 label: AppLocale.updateNow.getString(context),
                                 onTap: _startUpdate,
                                 backgroundColor: theme.colorScheme.primary,

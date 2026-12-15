@@ -58,7 +58,10 @@ class DiscoveryGridFooter extends CoreFooter {
       SizedBox(width: 8.r),
       GamepadControl(
         label: AppLocale.enter.getString(context),
-        iconPath: GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_A_button.png'),
+        iconPath: GamepadGlyphAssets.of(
+          context,
+          'assets/images/gamepad/Xbox_A_button.png',
+        ),
         onTap: () {
           SfxService().playEnterSound();
           onEnter();

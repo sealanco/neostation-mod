@@ -293,8 +293,7 @@ const Map<String, dynamic> appLocaleKo = {
   AppLocale.use12HourClock: '12시간제 사용',
   AppLocale.use12HourClockSubtitle: '시계를 24시간제가 아닌 오전/오후 12시간제로 표시합니다',
   AppLocale.usePs5ButtonGlyphs: 'Use PlayStation Button Prompts',
-  AppLocale.usePs5ButtonGlyphsSubtitle:
-      'Show PlayStation button icons (Cross, Circle, Square, Triangle) instead of Xbox prompts',
+  AppLocale.usePs5ButtonGlyphsSubtitle: 'Show PlayStation button icons (Cross, Circle, Square, Triangle) instead of Xbox prompts',
   AppLocale.showAchievementsBadge: '업적 배지',
   AppLocale.showAchievementsBadgeSubtitle:
       'RetroAchievements와 일치한 게임에 업적 개수를 표시합니다',

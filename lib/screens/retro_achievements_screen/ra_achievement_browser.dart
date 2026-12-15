@@ -13,6 +13,7 @@ import '../../models/ra_achievement_query.dart';
 import '../../providers/retro_achievements_provider.dart';
 import '../../widgets/ra_earned_badge.dart';
 import '../../utils/custom_scroll_behavior.dart';
+
 import 'package:neostation/widgets/gamepad_glyph.dart';
 
 class RaAchievementBrowser extends StatefulWidget {
@@ -624,7 +625,10 @@ class RaAchievementBrowserState extends State<RaAchievementBrowser> {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Image.asset(
-                      GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_A_button.png'),
+                      GamepadGlyphAssets.of(
+                        context,
+                        'assets/images/gamepad/Xbox_A_button.png',
+                      ),
                       width: 18.r,
                       height: 18.r,
                       color: Theme.of(context).colorScheme.primary,

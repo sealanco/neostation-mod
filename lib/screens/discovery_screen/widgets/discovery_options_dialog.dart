@@ -505,7 +505,10 @@ class _DiscoveryOptionsDialogState extends State<DiscoveryOptionsDialog> {
         children: [
           _buildHint(
             context,
-            GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_A_button.png'),
+            GamepadGlyphAssets.of(
+              context,
+              'assets/images/gamepad/Xbox_A_button.png',
+            ),
             AppLocale.hintSelect.getString(context),
           ),
           SizedBox(width: 18.r),
@@ -517,7 +520,10 @@ class _DiscoveryOptionsDialogState extends State<DiscoveryOptionsDialog> {
           SizedBox(width: 18.r),
           _buildHint(
             context,
-            GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_B_button.png'),
+            GamepadGlyphAssets.of(
+              context,
+              'assets/images/gamepad/Xbox_B_button.png',
+            ),
             AppLocale.close.getString(context),
           ),
         ],

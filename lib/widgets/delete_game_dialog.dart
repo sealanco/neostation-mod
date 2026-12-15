@@ -123,7 +123,10 @@ class _DeleteGameDialogState extends State<DeleteGameDialog> {
                 width: 18.r,
                 height: 18.r,
                 child: Image.asset(
-                  GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_B_button.png'),
+                  GamepadGlyphAssets.of(
+                    context,
+                    'assets/images/gamepad/Xbox_B_button.png',
+                  ),
                   color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
                   colorBlendMode: BlendMode.srcIn,
                 ),
@@ -156,7 +159,10 @@ class _DeleteGameDialogState extends State<DeleteGameDialog> {
                 width: 18.r,
                 height: 18.r,
                 child: Image.asset(
-                  GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_A_button.png'),
+                  GamepadGlyphAssets.of(
+                    context,
+                    'assets/images/gamepad/Xbox_A_button.png',
+                  ),
                   color: theme.colorScheme.onError,
                   colorBlendMode: BlendMode.srcIn,
                 ),

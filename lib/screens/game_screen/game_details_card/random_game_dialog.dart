@@ -18,6 +18,7 @@ import '../../../themes/corner_radii.dart';
 import '../../../utils/gamepad_nav.dart';
 import '../../../widgets/core_footer.dart';
 import '../../../widgets/neo_glass.dart';
+
 import 'package:neostation/widgets/gamepad_glyph.dart';
 
 /// A modal dialog that facilitates random game selection with a slot-machine style animation.
@@ -549,7 +550,10 @@ class _RandomGameDialogState extends State<RandomGameDialog>
             child: FittedBox(
               fit: BoxFit.scaleDown,
               child: GamepadControl(
-                iconPath: GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_A_button.png'),
+                iconPath: GamepadGlyphAssets.of(
+                  context,
+                  'assets/images/gamepad/Xbox_A_button.png',
+                ),
                 label: AppLocale.playButton.getString(context),
                 onTap: canPlay ? _playSelected : null,
                 busy: _isAnimating,
@@ -564,7 +568,10 @@ class _RandomGameDialogState extends State<RandomGameDialog>
               child: FittedBox(
                 fit: BoxFit.scaleDown,
                 child: GamepadControl(
-                  iconPath: GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_X_button.png'),
+                  iconPath: GamepadGlyphAssets.of(
+                    context,
+                    'assets/images/gamepad/Xbox_X_button.png',
+                  ),
                   label: AppLocale.random.getString(context),
                   onTap: _reroll,
                   backgroundColor: scheme.tertiaryFixed,
@@ -578,7 +585,10 @@ class _RandomGameDialogState extends State<RandomGameDialog>
             child: FittedBox(
               fit: BoxFit.scaleDown,
               child: GamepadControl(
-                iconPath: GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_B_button.png'),
+                iconPath: GamepadGlyphAssets.of(
+                  context,
+                  'assets/images/gamepad/Xbox_B_button.png',
+                ),
                 label: AppLocale.back.getString(context),
                 onTap: _close,
                 backgroundColor: scheme.tertiary,
@@ -654,7 +664,10 @@ class _RandomGameDialogState extends State<RandomGameDialog>
                 Padding(
                   padding: EdgeInsets.all(12.r),
                   child: GamepadControl(
-                    iconPath: GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_B_button.png'),
+                    iconPath: GamepadGlyphAssets.of(
+                      context,
+                      'assets/images/gamepad/Xbox_B_button.png',
+                    ),
                     label: AppLocale.close.getString(context),
                     onTap: _close,
                     backgroundColor: scheme.tertiary,

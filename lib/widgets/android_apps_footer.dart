@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'core_footer.dart';
 import 'footer_label_pill.dart';
+
 import 'package:neostation/widgets/gamepad_glyph.dart';
 
 /// Specific footer for the Android apps screen
@@ -49,7 +50,10 @@ class AndroidAppsFooter extends CoreFooter {
     return [
       if (showBack) ...[
         GamepadControl(
-          iconPath: GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_B_button.png'),
+          iconPath: GamepadGlyphAssets.of(
+            context,
+            'assets/images/gamepad/Xbox_B_button.png',
+          ),
           label: AppLocale.hintBack.getString(context),
           onTap: onBack,
           backgroundColor: theme.colorScheme.tertiaryFixed,
@@ -59,7 +63,10 @@ class AndroidAppsFooter extends CoreFooter {
       ],
       if (onToggleGame != null) ...[
         GamepadControl(
-          iconPath: GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_Y_button.png'),
+          iconPath: GamepadGlyphAssets.of(
+            context,
+            'assets/images/gamepad/Xbox_Y_button.png',
+          ),
           label: AppLocale.androidGameHint.getString(context),
           onTap: onToggleGame,
           backgroundColor: theme.colorScheme.secondary,
@@ -68,7 +75,10 @@ class AndroidAppsFooter extends CoreFooter {
         SizedBox(width: 8.r),
       ],
       GamepadControl(
-        iconPath: GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_A_button.png'),
+        iconPath: GamepadGlyphAssets.of(
+          context,
+          'assets/images/gamepad/Xbox_A_button.png',
+        ),
         label: AppLocale.launch.getString(context),
         onTap: onLaunch,
         textColor: theme.colorScheme.onTertiary,

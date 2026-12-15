@@ -982,7 +982,10 @@ class _SystemOptionsDialogState extends State<SystemOptionsDialog> {
         children: [
           _buildHint(
             context,
-            GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_A_button.png'),
+            GamepadGlyphAssets.of(
+              context,
+              'assets/images/gamepad/Xbox_A_button.png',
+            ),
             AppLocale.hintSelect.getString(context),
           ),
           SizedBox(width: 18.r),
@@ -994,7 +997,10 @@ class _SystemOptionsDialogState extends State<SystemOptionsDialog> {
           SizedBox(width: 18.r),
           _buildHint(
             context,
-            GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_B_button.png'),
+            GamepadGlyphAssets.of(
+              context,
+              'assets/images/gamepad/Xbox_B_button.png',
+            ),
             _menu == _OptionsMenu.main
                 ? AppLocale.close.getString(context)
                 : AppLocale.hintBack.getString(context),

@@ -1010,14 +1010,24 @@ class _StartupStorageErrorAppState extends State<StartupStorageErrorApp> {
                       ElevatedButton(
                         onPressed: widget.onRetry,
                         child: label(
-                          glyph(GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_A_button.png')),
+                          glyph(
+                            GamepadGlyphAssets.of(
+                              context,
+                              'assets/images/gamepad/Xbox_A_button.png',
+                            ),
+                          ),
                           AppLocale.startupStorageRetry,
                         ),
                       ),
                       TextButton(
                         onPressed: widget.onUseDefault,
                         child: label(
-                          glyph(GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_B_button.png')),
+                          glyph(
+                            GamepadGlyphAssets.of(
+                              context,
+                              'assets/images/gamepad/Xbox_B_button.png',
+                            ),
+                          ),
                           AppLocale.startupStorageUseDefault,
                         ),
                       ),

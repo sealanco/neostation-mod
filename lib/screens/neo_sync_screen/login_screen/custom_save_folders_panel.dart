@@ -316,7 +316,10 @@ class _CustomSaveFoldersDialogState extends State<CustomSaveFoldersDialog> {
           children: [
             GamepadControl(
               label: AppLocale.select.getString(context),
-              iconPath: GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_A_button.png'),
+              iconPath: GamepadGlyphAssets.of(
+                context,
+                'assets/images/gamepad/Xbox_A_button.png',
+              ),
               onTap: _activate,
               textColor: theme.colorScheme.onPrimary,
               backgroundColor: theme.colorScheme.primary,
@@ -326,7 +329,10 @@ class _CustomSaveFoldersDialogState extends State<CustomSaveFoldersDialog> {
               label: picking == null
                   ? AppLocale.close.getString(context)
                   : AppLocale.back.getString(context),
-              iconPath: GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_B_button.png'),
+              iconPath: GamepadGlyphAssets.of(
+                context,
+                'assets/images/gamepad/Xbox_B_button.png',
+              ),
               onTap: _back,
               textColor: theme.colorScheme.onTertiary,
               backgroundColor: theme.colorScheme.tertiary,

@@ -19,6 +19,7 @@ import 'package:neostation/themes/corner_radii.dart';
 
 import '../../app_screen.dart';
 import 'neo_sync_shared.dart';
+
 import 'package:neostation/widgets/gamepad_glyph.dart';
 
 /// Full-screen plan selection view.
@@ -434,7 +435,10 @@ class _PlanSelectionViewState extends State<PlanSelectionView> {
         if (actionLabel != null) ...[
           GamepadControl(
             label: actionLabel,
-            iconPath: GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_A_button.png'),
+            iconPath: GamepadGlyphAssets.of(
+              context,
+              'assets/images/gamepad/Xbox_A_button.png',
+            ),
             onTap: _handleSelect,
             textColor: actionTextColor,
             backgroundColor: actionColor,

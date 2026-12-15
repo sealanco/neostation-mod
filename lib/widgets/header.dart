@@ -29,6 +29,7 @@ import 'package:neostation/utils/time_format.dart';
 import 'package:flutter_localization/flutter_localization.dart';
 
 import '../themes/corner_radii.dart';
+
 import 'package:neostation/widgets/gamepad_glyph.dart';
 
 class Header extends StatefulWidget {
@@ -376,8 +377,10 @@ class HeaderState extends State<Header> with WidgetsBindingObserver {
                           Padding(
                             padding: EdgeInsets.only(left: 8.r),
                             child: GamepadControl(
-                              iconPath:
-                                  GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_X_button.png'),
+                              iconPath: GamepadGlyphAssets.of(
+                                context,
+                                'assets/images/gamepad/Xbox_X_button.png',
+                              ),
                               label: AppLocale.searchTitle.getString(context),
                               onTap: () {
                                 SfxService().playNavSound();

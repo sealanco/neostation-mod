@@ -318,8 +318,7 @@ const Map<String, dynamic> appLocaleEs = {
   AppLocale.use12HourClockSubtitle:
       'Mostrar la hora en formato de 12 horas con AM/PM en lugar de 24 horas',
   AppLocale.usePs5ButtonGlyphs: 'Use PlayStation Button Prompts',
-  AppLocale.usePs5ButtonGlyphsSubtitle:
-      'Show PlayStation button icons (Cross, Circle, Square, Triangle) instead of Xbox prompts',
+  AppLocale.usePs5ButtonGlyphsSubtitle: 'Show PlayStation button icons (Cross, Circle, Square, Triangle) instead of Xbox prompts',
   AppLocale.showAchievementsBadge: 'Insignias de logros',
   AppLocale.showAchievementsBadgeSubtitle: 'Mostrar el número de logros en los juegos asociados con RetroAchievements',
   AppLocale.showCloudSyncIcon: 'Icono de guardado en la nube',

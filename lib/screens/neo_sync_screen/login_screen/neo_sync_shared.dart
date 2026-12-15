@@ -21,7 +21,10 @@ class NeoSyncBackButton extends StatelessWidget {
     final theme = Theme.of(context);
     return GamepadControl(
       label: AppLocale.back.getString(context),
-      iconPath: GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_B_button.png'),
+      iconPath: GamepadGlyphAssets.of(
+        context,
+        'assets/images/gamepad/Xbox_B_button.png',
+      ),
       onTap: () {
         SfxService().playBackSound();
         onTap();
@@ -46,7 +49,10 @@ class NeoSyncLogoutButton extends StatelessWidget {
     final theme = Theme.of(context);
     return GamepadControl(
       label: AppLocale.logout.getString(context),
-      iconPath: GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_X_button.png'),
+      iconPath: GamepadGlyphAssets.of(
+        context,
+        'assets/images/gamepad/Xbox_X_button.png',
+      ),
       onTap: () {
         SfxService().playNavSound();
         onTap();

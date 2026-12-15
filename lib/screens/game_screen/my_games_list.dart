@@ -1525,7 +1525,10 @@ class _SystemGamesListState extends State<SystemGamesList> {
                             BlendMode.srcIn,
                           ),
                           child: Image.asset(
-                            GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_B_button.png'),
+                            GamepadGlyphAssets.of(
+                              context,
+                              'assets/images/gamepad/Xbox_B_button.png',
+                            ),
                             width: 18.r,
                             height: 18.r,
                           ),

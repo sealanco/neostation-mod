@@ -9,6 +9,7 @@ import 'package:neostation/utils/gamepad_nav.dart';
 import 'package:neostation/services/game_service.dart';
 
 import 'core_footer.dart';
+
 import 'package:neostation/widgets/gamepad_glyph.dart';
 
 /// Heavier confirmation shown before relocating the user-data folder from
@@ -261,7 +262,10 @@ class _MoveUserDataDialogState extends State<MoveUserDataDialog> {
                     children: [
                       Expanded(
                         child: GamepadControl(
-                          iconPath: GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_B_button.png'),
+                          iconPath: GamepadGlyphAssets.of(
+                            context,
+                            'assets/images/gamepad/Xbox_B_button.png',
+                          ),
                           label: AppLocale.cancel.getString(context),
                           onTap: _cancel,
                           backgroundColor: theme.colorScheme.tertiary,
@@ -272,7 +276,10 @@ class _MoveUserDataDialogState extends State<MoveUserDataDialog> {
                       Expanded(
                         flex: 2,
                         child: GamepadControl(
-                          iconPath: GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_A_button.png'),
+                          iconPath: GamepadGlyphAssets.of(
+                            context,
+                            'assets/images/gamepad/Xbox_A_button.png',
+                          ),
                           label: AppLocale.moveUserDataConfirm.getString(
                             context,
                           ),

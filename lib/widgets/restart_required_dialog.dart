@@ -11,6 +11,7 @@ import 'package:neostation/services/game_service.dart';
 import 'package:neostation/utils/gamepad_nav.dart';
 
 import 'core_footer.dart';
+
 import 'package:neostation/widgets/gamepad_glyph.dart';
 
 class RestartRequiredDialog extends StatefulWidget {
@@ -131,7 +132,10 @@ class _RestartRequiredDialogState extends State<RestartRequiredDialog> {
                       ),
                       SizedBox(height: 16.r),
                       GamepadControl(
-                        iconPath: GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_A_button.png'),
+                        iconPath: GamepadGlyphAssets.of(
+                          context,
+                          'assets/images/gamepad/Xbox_A_button.png',
+                        ),
                         label: AppLocale.ok.getString(context),
                         onTap: _confirm,
                         backgroundColor: theme.colorScheme.primary,

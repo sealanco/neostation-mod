@@ -290,8 +290,7 @@ const Map<String, dynamic> appLocaleZhHant = {
   AppLocale.use12HourClock: '12小時制',
   AppLocale.use12HourClockSubtitle: '以 12 小時制（AM/PM）顯示時間，而非 24 小時制',
   AppLocale.usePs5ButtonGlyphs: 'Use PlayStation Button Prompts',
-  AppLocale.usePs5ButtonGlyphsSubtitle:
-      'Show PlayStation button icons (Cross, Circle, Square, Triangle) instead of Xbox prompts',
+  AppLocale.usePs5ButtonGlyphsSubtitle: 'Show PlayStation button icons (Cross, Circle, Square, Triangle) instead of Xbox prompts',
   AppLocale.showAchievementsBadge: '成就徽章',
   AppLocale.showAchievementsBadgeSubtitle: '在已比對 RetroAchievements 的遊戲上顯示成就數量',
   AppLocale.showCloudSyncIcon: '雲端存檔圖示',

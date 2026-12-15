@@ -149,7 +149,12 @@ extension _LoginForm on _RAContentState {
     final button = FittedBox(
       fit: BoxFit.scaleDown,
       child: GamepadControl(
-        iconPath: selected ? GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_A_button.png') : null,
+        iconPath: selected
+            ? GamepadGlyphAssets.of(
+                context,
+                'assets/images/gamepad/Xbox_A_button.png',
+              )
+            : null,
         label: label,
         onTap: onTap,
         busy: busy,

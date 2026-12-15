@@ -1,4 +1,5 @@
 import 'package:neostation/widgets/gamepad_glyph.dart';
+
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -1002,7 +1003,8 @@ class AuthFormState extends State<AuthForm> with LoginFormSelection<AuthForm> {
     );
   }
 
-  static String _aButton(BuildContext context) => GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_A_button.png');
+  static String _aButton(BuildContext context) =>
+      GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_A_button.png');
 
   // The form's main action, as the app's own buttons (GamepadControl): the
   // A glyph shows on whichever button the cursor is on, since A presses it.

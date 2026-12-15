@@ -24,6 +24,7 @@ import '../../widgets/core_footer.dart';
 import '../../widgets/custom_notification.dart';
 import '../../widgets/neo_glass.dart';
 import '../app_screen.dart';
+
 import 'package:neostation/widgets/gamepad_glyph.dart';
 
 /// Self-contained RomM connect / account panel for the top-level RomM tab.
@@ -971,7 +972,12 @@ class _RommConnectContentState extends State<RommConnectContent>
     final button = FittedBox(
       fit: BoxFit.scaleDown,
       child: GamepadControl(
-        iconPath: selected ? GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_A_button.png') : null,
+        iconPath: selected
+            ? GamepadGlyphAssets.of(
+                context,
+                'assets/images/gamepad/Xbox_A_button.png',
+              )
+            : null,
         // Same label the RetroAchievements and ScreenScraper login buttons
         // use, so the forms read as one family.
         label: AppLocale.login.getString(context),

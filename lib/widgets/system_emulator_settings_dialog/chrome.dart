@@ -250,7 +250,10 @@ extension _Chrome on _SystemEmulatorSettingsDialogState {
           SizedBox(width: 18.r),
           _buildHint(
             context,
-            GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_B_button.png'),
+            GamepadGlyphAssets.of(
+              context,
+              'assets/images/gamepad/Xbox_B_button.png',
+            ),
             AppLocale.close.getString(context),
           ),
         ],

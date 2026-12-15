@@ -28,6 +28,7 @@ import '../../widgets/romm_sync_banner.dart' show rommFormatBytes;
 import '../app_screen.dart';
 import '../neo_sync_screen/login_screen/custom_save_folders_view.dart';
 import 'romm_save_artwork.dart';
+
 import 'package:neostation/widgets/gamepad_glyph.dart';
 
 enum _FocusArea { filters, games, files }
@@ -370,7 +371,10 @@ class _RommSavesContentState extends State<RommSavesContent> {
       key: const ValueKey('save-retry-uploads'),
       label: (syncing ? AppLocale.syncing : AppLocale.rommRetryUploads)
           .getString(context),
-      iconPath: GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_Y_button.png'),
+      iconPath: GamepadGlyphAssets.of(
+        context,
+        'assets/images/gamepad/Xbox_Y_button.png',
+      ),
       onTap: _busy ? null : _tap(_retryUploads),
       textColor: syncing
           ? scheme.onTertiaryFixed.withValues(alpha: 0.6)
@@ -726,7 +730,10 @@ class _RommSavesContentState extends State<RommSavesContent> {
                 GamepadControl(
                   key: const ValueKey('save-refresh'),
                   label: AppLocale.refresh.getString(context),
-                  iconPath: GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_X_button.png'),
+                  iconPath: GamepadGlyphAssets.of(
+                    context,
+                    'assets/images/gamepad/Xbox_X_button.png',
+                  ),
                   onTap: _busy ? null : _tap(_refresh),
                   textColor: scheme.onTertiaryFixed,
                   backgroundColor: scheme.tertiaryFixed,

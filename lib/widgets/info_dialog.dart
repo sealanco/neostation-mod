@@ -136,7 +136,10 @@ class _InfoDialogState extends State<InfoDialog> {
                 width: 18.r,
                 height: 18.r,
                 child: Image.asset(
-                  GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_A_button.png'),
+                  GamepadGlyphAssets.of(
+                    context,
+                    'assets/images/gamepad/Xbox_A_button.png',
+                  ),
                   color: theme.colorScheme.onPrimary,
                   colorBlendMode: BlendMode.srcIn,
                 ),
