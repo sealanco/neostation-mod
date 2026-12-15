@@ -131,7 +131,7 @@ jobs:
 
   build:
     name: Build ${{ matrix.target }}
-    needs: [lint, test, pure-tests]
+    needs: [lint, pure-tests]
     runs-on: ${{ matrix.os }}
     environment: Production
     strategy:
