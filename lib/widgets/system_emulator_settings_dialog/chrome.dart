@@ -1,4 +1,3 @@
-import 'package:neostation/widgets/gamepad_glyph.dart';
 part of '../system_emulator_settings_dialog.dart';
 
 /// Dialog chrome for the settings dialog.

@@ -1,4 +1,3 @@
-import 'package:neostation/widgets/gamepad_glyph.dart';
 part of '../system_emulator_settings_dialog.dart';
 
 /// Emulator-list row builders for the settings dialog.
