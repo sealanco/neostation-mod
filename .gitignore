@@ -301,3 +301,4 @@ ROMs/
 
 # Local test timing reports
 test-results*.json
+temp/
