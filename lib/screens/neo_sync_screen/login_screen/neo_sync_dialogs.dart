@@ -8,6 +8,7 @@ import 'package:neostation/l10n/app_locale.dart';
 import 'package:neostation/models/neo_sync_models.dart';
 import 'package:neostation/services/gamepad/gamepad_navigation_manager.dart';
 import 'package:neostation/utils/gamepad_nav.dart';
+import 'package:neostation/widgets/gamepad_glyph.dart';
 
 /// Delete Cloud Save Dialog with Gamepad Navigation
 class DeleteCloudSaveDialog extends StatefulWidget {
@@ -330,7 +331,7 @@ class _DeleteCloudSaveDialogState extends State<DeleteCloudSaveDialog> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Image.asset(
-                  'assets/images/gamepad/Xbox_B_button.png',
+                  GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_B_button.png'),
                   width: 14.r,
                   height: 14.r,
                   color: Theme.of(context).colorScheme.onSurface
@@ -369,7 +370,7 @@ class _DeleteCloudSaveDialogState extends State<DeleteCloudSaveDialog> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Image.asset(
-                  'assets/images/gamepad/Xbox_A_button.png',
+                  GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_A_button.png'),
                   width: 14.r,
                   height: 14.r,
                   color: Theme.of(context).colorScheme.onError,
@@ -501,7 +502,7 @@ class _SuccessDialogState extends State<SuccessDialog> {
             mainAxisSize: MainAxisSize.min,
             children: [
               Image.asset(
-                'assets/images/gamepad/Xbox_A_button.png',
+                GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_A_button.png'),
                 width: 16.r,
                 height: 16.r,
                 color: theme.colorScheme.onPrimary,
@@ -638,7 +639,7 @@ class _ErrorDialogState extends State<ErrorDialog> {
             mainAxisSize: MainAxisSize.min,
             children: [
               Image.asset(
-                'assets/images/gamepad/Xbox_A_button.png',
+                GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_A_button.png'),
                 width: 16.r,
                 height: 16.r,
                 color: theme.colorScheme.onPrimary,

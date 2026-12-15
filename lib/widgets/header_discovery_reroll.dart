@@ -5,6 +5,7 @@ import 'package:neostation/l10n/app_locale.dart';
 import 'package:neostation/screens/discovery_screen/discovery_content.dart';
 import 'package:neostation/services/sfx_service.dart';
 import 'package:neostation/widgets/core_footer.dart';
+import 'package:neostation/widgets/gamepad_glyph.dart';
 
 /// The Discovery tab's "X Re-roll" pill, in the header's left slot.
 ///
@@ -25,7 +26,7 @@ class HeaderDiscoveryReroll extends StatelessWidget {
       padding: EdgeInsets.only(left: 8.r),
       child: GamepadControl(
         label: AppLocale.discoveryReroll.getString(context),
-        iconPath: 'assets/images/gamepad/Xbox_X_button.png',
+        iconPath: GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_X_button.png'),
         onTap: () {
           SfxService().playNavSound();
           // Fires the focused section's re-roll on the live board. Null when

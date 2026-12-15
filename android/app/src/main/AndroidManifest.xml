@@ -70,7 +70,7 @@
     </queries>
         
    <application
-        android:label="NeoStation"
+        android:label="NeoStation Mod"
         android:icon="@mipmap/launcher_icon"
         android:largeHeap="true"
         android:banner="@mipmap/launcher_icon"

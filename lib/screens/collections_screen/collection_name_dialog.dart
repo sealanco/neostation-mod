@@ -8,6 +8,7 @@ import 'package:neostation/services/sfx_service.dart';
 import 'package:neostation/utils/gamepad_nav.dart';
 
 import '../../themes/corner_radii.dart';
+import 'package:neostation/widgets/gamepad_glyph.dart';
 
 /// Makes the prompt numeric: a number keyboard, and D-pad left/right on the
 /// unfocused field steps the value by [step] within [min]..[max], starting
@@ -365,7 +366,7 @@ class _CollectionNameDialogState extends State<CollectionNameDialog> {
         _buildAction(
           theme,
           label: AppLocale.cancel.getString(context),
-          iconAsset: 'assets/images/gamepad/Xbox_B_button.png',
+          iconAsset: GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_B_button.png'),
           selected: _stop == _NameDialogStop.cancel,
           background: theme.colorScheme.onSurface.withValues(alpha: 0.1),
           foreground: theme.colorScheme.onSurface.withValues(alpha: 0.8),
@@ -375,7 +376,7 @@ class _CollectionNameDialogState extends State<CollectionNameDialog> {
         _buildAction(
           theme,
           label: widget.confirmLabel,
-          iconAsset: 'assets/images/gamepad/Xbox_A_button.png',
+          iconAsset: GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_A_button.png'),
           selected: _stop == _NameDialogStop.confirm,
           background: theme.colorScheme.primary,
           foreground: theme.colorScheme.onPrimary,

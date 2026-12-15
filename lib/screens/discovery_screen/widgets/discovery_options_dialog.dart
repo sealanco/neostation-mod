@@ -11,6 +11,7 @@ import 'package:neostation/utils/gamepad_nav.dart';
 import 'package:neostation/widgets/neo_glass.dart';
 import 'package:provider/provider.dart';
 import 'package:neostation/utils/grid_sizes.dart';
+import 'package:neostation/widgets/gamepad_glyph.dart';
 
 const List<String> _sizes = GridSizes.values;
 
@@ -504,7 +505,7 @@ class _DiscoveryOptionsDialogState extends State<DiscoveryOptionsDialog> {
         children: [
           _buildHint(
             context,
-            'assets/images/gamepad/Xbox_A_button.png',
+            GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_A_button.png'),
             AppLocale.hintSelect.getString(context),
           ),
           SizedBox(width: 18.r),
@@ -516,7 +517,7 @@ class _DiscoveryOptionsDialogState extends State<DiscoveryOptionsDialog> {
           SizedBox(width: 18.r),
           _buildHint(
             context,
-            'assets/images/gamepad/Xbox_B_button.png',
+            GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_B_button.png'),
             AppLocale.close.getString(context),
           ),
         ],

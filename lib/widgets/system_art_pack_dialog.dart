@@ -16,6 +16,7 @@ import 'package:neostation/widgets/system_art_pack_tile.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:neostation/utils/user_data_move_guard.dart';
+import 'package:neostation/widgets/gamepad_glyph.dart';
 
 /// Full detail of a system art pack: artwork, description and the gamepad
 /// actions to apply it (A) or open the author's support page (X).
@@ -432,7 +433,7 @@ class _SystemArtPackDialogState extends State<SystemArtPackDialog> {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           GamepadControl(
-            iconPath: 'assets/images/gamepad/Xbox_A_button.png',
+            iconPath: GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_A_button.png'),
             label: (isActive ? AppLocale.systemArtApplied : AppLocale.apply)
                 .getString(context),
             onTap: busy ? null : _apply,
@@ -443,7 +444,7 @@ class _SystemArtPackDialogState extends State<SystemArtPackDialog> {
           if (widget.pack.donationUrl.isNotEmpty) ...[
             SizedBox(width: 8.r),
             GamepadControl(
-              iconPath: 'assets/images/gamepad/Xbox_X_button.png',
+              iconPath: GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_X_button.png'),
               label: AppLocale.systemArtSupport.getString(context),
               onTap: _openSupport,
               backgroundColor: scheme.tertiaryFixed,
@@ -452,7 +453,7 @@ class _SystemArtPackDialogState extends State<SystemArtPackDialog> {
           ],
           SizedBox(width: 8.r),
           GamepadControl(
-            iconPath: 'assets/images/gamepad/Xbox_B_button.png',
+            iconPath: GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_B_button.png'),
             label: AppLocale.close.getString(context),
             onTap: () => Navigator.of(context).maybePop(),
             backgroundColor: scheme.tertiaryFixed,

@@ -2,6 +2,8 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:neostation/providers/sqlite_config_provider.dart';
+import 'package:provider/provider.dart';
 
 /// An LB/RB bumper glyph lifted off the background by a soft halo.
 ///
@@ -41,8 +43,14 @@ class BumperGlyph extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Watch setting so toggling PS5 glyphs triggers a reactive rebuild.
+    Provider.of<SqliteConfigProvider?>(context, listen: true)?.usePs5ButtonGlyphs;
+
     final double dimension = size ?? 22.r;
     final scheme = Theme.of(context).colorScheme;
+
+    // Dedicated PS5 shoulder bumper PNGs are not bundled in assets/images/gamepad,
+    // so fall back to the existing Xbox shoulder bumper assets.
     final String asset = isLeft
         ? 'assets/images/gamepad/Xbox_LB_bumper.png'
         : 'assets/images/gamepad/Xbox_RB_bumper.png';

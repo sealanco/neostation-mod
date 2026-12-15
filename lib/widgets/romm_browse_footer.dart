@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../l10n/app_locale.dart';
 import 'core_footer.dart';
 import 'footer_label_pill.dart';
+import 'package:neostation/widgets/gamepad_glyph.dart';
 
 /// Footer for the RomM browser's platform and ROM views.
 ///
@@ -82,7 +83,7 @@ class RommBrowseFooter extends CoreFooter {
         GamepadControl(
           label: (isSyncing ? AppLocale.rommSyncCancel : AppLocale.rommSyncAll)
               .getString(context),
-          iconPath: 'assets/images/gamepad/Xbox_Y_button.png',
+          iconPath: GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_Y_button.png'),
           onTap: onSyncAll,
           textColor: scheme.onTertiaryFixed,
           backgroundColor: scheme.tertiaryFixed,
@@ -92,7 +93,7 @@ class RommBrowseFooter extends CoreFooter {
       if (onToggleView != null) ...[
         GamepadControl(
           label: AppLocale.viewMode.getString(context),
-          iconPath: 'assets/images/gamepad/Xbox_X_button.png',
+          iconPath: GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_X_button.png'),
           onTap: onToggleView,
           textColor: scheme.onSurface,
           backgroundColor: scheme.surfaceContainerHighest.withValues(
@@ -103,7 +104,7 @@ class RommBrowseFooter extends CoreFooter {
       ],
       GamepadControl(
         label: AppLocale.hintBack.getString(context),
-        iconPath: 'assets/images/gamepad/Xbox_B_button.png',
+        iconPath: GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_B_button.png'),
         onTap: onBack,
         textColor: scheme.onSurface,
         backgroundColor: scheme.surfaceContainerHighest.withValues(alpha: 0.3),
@@ -111,7 +112,7 @@ class RommBrowseFooter extends CoreFooter {
       SizedBox(width: 8.r),
       GamepadControl(
         label: confirmLabel,
-        iconPath: 'assets/images/gamepad/Xbox_A_button.png',
+        iconPath: GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_A_button.png'),
         onTap: onConfirm,
         textColor: scheme.onTertiary,
         backgroundColor: scheme.tertiary,

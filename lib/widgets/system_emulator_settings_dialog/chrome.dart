@@ -1,3 +1,4 @@
+import 'package:neostation/widgets/gamepad_glyph.dart';
 part of '../system_emulator_settings_dialog.dart';
 
 /// Dialog chrome for the settings dialog.
@@ -250,7 +251,7 @@ extension _Chrome on _SystemEmulatorSettingsDialogState {
           SizedBox(width: 18.r),
           _buildHint(
             context,
-            'assets/images/gamepad/Xbox_B_button.png',
+            GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_B_button.png'),
             AppLocale.close.getString(context),
           ),
         ],

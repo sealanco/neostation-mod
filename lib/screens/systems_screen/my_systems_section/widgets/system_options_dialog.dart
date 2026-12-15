@@ -14,6 +14,7 @@ import 'package:neostation/themes/corner_radii.dart';
 import 'package:neostation/widgets/neo_glass.dart';
 import 'package:neostation/utils/gamepad_nav.dart';
 import 'package:neostation/utils/grid_sizes.dart';
+import 'package:neostation/widgets/gamepad_glyph.dart';
 
 /// Actions the Options dialog can hand back to the systems screen.
 enum SystemOptionsAction { search, gameSettings }
@@ -981,7 +982,7 @@ class _SystemOptionsDialogState extends State<SystemOptionsDialog> {
         children: [
           _buildHint(
             context,
-            'assets/images/gamepad/Xbox_A_button.png',
+            GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_A_button.png'),
             AppLocale.hintSelect.getString(context),
           ),
           SizedBox(width: 18.r),
@@ -993,7 +994,7 @@ class _SystemOptionsDialogState extends State<SystemOptionsDialog> {
           SizedBox(width: 18.r),
           _buildHint(
             context,
-            'assets/images/gamepad/Xbox_B_button.png',
+            GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_B_button.png'),
             _menu == _OptionsMenu.main
                 ? AppLocale.close.getString(context)
                 : AppLocale.hintBack.getString(context),

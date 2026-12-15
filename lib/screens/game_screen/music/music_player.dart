@@ -14,6 +14,7 @@ import '../../../widgets/marquee_text.dart';
 import '../../../widgets/music_visualizer.dart';
 
 import 'package:neostation/l10n/app_locale.dart';
+import 'package:neostation/widgets/gamepad_glyph.dart';
 
 /// A specialized media player component designed for high-fidelity audio playback and visualization.
 ///
@@ -107,7 +108,7 @@ class _MusicPlayerState extends State<MusicPlayer> {
                                 // Action: Termination / Navigation Back (B Button).
                                 if (widget.onBack != null) ...[
                                   _GamepadActionBtn(
-                                    gamepadIcon: 'assets/images/gamepad/Xbox_B_button.png',
+                                    gamepadIcon: GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_B_button.png'),
                                     label: AppLocale.back.getString(context),
                                     onTap: () {
                                       SfxService().playBackSound();
@@ -137,7 +138,7 @@ class _MusicPlayerState extends State<MusicPlayer> {
                                 // Action: Loop Mode Toggle (X Button).
                                 _GamepadActionBtn(
                                   gamepadIcon:
-                                      'assets/images/gamepad/Xbox_X_button.png',
+                                      GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_X_button.png'),
                                   symbol:
                                       isLooping && service.isCurrentTrackLooping
                                       ? Symbols.repeat_one_rounded
@@ -158,7 +159,7 @@ class _MusicPlayerState extends State<MusicPlayer> {
                                 // Primary Action: Play/Pause State Arbitration (A Button).
                                 _GamepadActionBtn(
                                   gamepadIcon:
-                                      'assets/images/gamepad/Xbox_A_button.png',
+                                      GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_A_button.png'),
                                   symbol:
                                       (isPlaying &&
                                           service.activeTrack?.romPath ==
@@ -203,7 +204,7 @@ class _MusicPlayerState extends State<MusicPlayer> {
                                 // Action: Library Favorite Toggle (Y Button).
                                 _GamepadActionBtn(
                                   gamepadIcon:
-                                      'assets/images/gamepad/Xbox_Y_button.png',
+                                      GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_Y_button.png'),
                                   symbol:
                                       service.currentTrack?.isFavorite == true
                                       ? Symbols.favorite_rounded

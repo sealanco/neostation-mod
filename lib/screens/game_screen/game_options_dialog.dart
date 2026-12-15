@@ -12,6 +12,7 @@ import 'package:neostation/themes/corner_radii.dart';
 import 'package:neostation/utils/gamepad_nav.dart';
 import 'package:neostation/widgets/context_menu/game_context_menu.dart';
 import 'package:neostation/utils/grid_sizes.dart';
+import 'package:neostation/widgets/gamepad_glyph.dart';
 
 /// Actions the game Options panel can hand back to the games screen.
 enum GameOptionsAction {
@@ -949,7 +950,7 @@ class _GameOptionsDialogState extends State<GameOptionsDialog> {
         children: [
           _buildHint(
             context,
-            'assets/images/gamepad/Xbox_A_button.png',
+            GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_A_button.png'),
             AppLocale.hintSelect.getString(context),
           ),
           SizedBox(width: 18.r),
@@ -961,7 +962,7 @@ class _GameOptionsDialogState extends State<GameOptionsDialog> {
           SizedBox(width: 18.r),
           _buildHint(
             context,
-            'assets/images/gamepad/Xbox_B_button.png',
+            GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_B_button.png'),
             _menu == _GameMenu.main
                 ? AppLocale.close.getString(context)
                 : AppLocale.hintBack.getString(context),

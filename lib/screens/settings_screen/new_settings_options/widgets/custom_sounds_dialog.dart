@@ -19,6 +19,7 @@ import '../../../../themes/corner_radii.dart';
 import '../../../../utils/gamepad_nav.dart';
 import '../../../../widgets/neo_glass.dart';
 import '../../../../widgets/tv_directory_picker.dart';
+import 'package:neostation/widgets/gamepad_glyph.dart';
 
 class CustomSoundsDialog extends StatefulWidget {
   const CustomSoundsDialog({super.key});
@@ -473,13 +474,13 @@ class _CustomSoundsDialogState extends State<CustomSoundsDialog> {
           SizedBox(width: 20.r),
           _buildHint(
             theme,
-            'assets/images/gamepad/Xbox_A_button.png',
+            GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_A_button.png'),
             AppLocale.select.getString(context),
           ),
           SizedBox(width: 20.r),
           _buildHint(
             theme,
-            'assets/images/gamepad/Xbox_B_button.png',
+            GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_B_button.png'),
             AppLocale.close.getString(context),
           ),
         ],

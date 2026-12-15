@@ -5,6 +5,7 @@ import 'package:neostation/l10n/app_locale.dart';
 import 'package:neostation/services/sfx_service.dart';
 import 'package:neostation/widgets/core_footer.dart';
 import 'package:neostation/widgets/footer_label_pill.dart';
+import 'package:neostation/widgets/gamepad_glyph.dart';
 
 /// Footer for the Discovery board, laid out like the Systems grid footer.
 ///
@@ -57,7 +58,7 @@ class DiscoveryGridFooter extends CoreFooter {
       SizedBox(width: 8.r),
       GamepadControl(
         label: AppLocale.enter.getString(context),
-        iconPath: 'assets/images/gamepad/Xbox_A_button.png',
+        iconPath: GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_A_button.png'),
         onTap: () {
           SfxService().playEnterSound();
           onEnter();

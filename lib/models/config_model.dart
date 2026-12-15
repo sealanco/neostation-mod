@@ -132,6 +132,9 @@ class ConfigModel {
   /// Whether the header clock should use a 12-hour format with AM/PM (false = 24-hour).
   final bool use12HourClock;
 
+  /// Whether controller/prompt glyphs should render PlayStation 5 (PS5) button icons.
+  final bool usePs5ButtonGlyphs;
+
   /// The property used to sort the system list (e.g., 'alphabetical', 'release_year').
   final String systemSortBy;
 
@@ -345,6 +348,7 @@ class ConfigModel {
     this.sfxVolume = 0.75,
     this.customSfx = const {},
     this.use12HourClock = false,
+    this.usePs5ButtonGlyphs = false,
     this.systemSortBy = 'alphabetical',
     this.systemSortOrder = 'asc',
     this.collectionSortBy = 'name',
@@ -473,6 +477,9 @@ class ConfigModel {
                   .toString() ==
               '1' ||
           (json['use12HourClock'] ?? false).toString().toLowerCase() == 'true',
+      usePs5ButtonGlyphs: _parseBool(
+        json['usePs5ButtonGlyphs'] ?? json['use_ps5_button_glyphs'],
+      ),
       systemSortBy:
           (json['systemSortBy'] ?? json['system_sort_by'] ?? 'alphabetical')
               .toString(),
@@ -745,6 +752,7 @@ class ConfigModel {
       'sfxVolume': sfxVolume,
       'customSfx': jsonDecode(CustomSfx.encode(customSfx)),
       'use12HourClock': use12HourClock,
+      'usePs5ButtonGlyphs': usePs5ButtonGlyphs,
       'systemSortBy': systemSortBy,
       'systemSortOrder': systemSortOrder,
       'collectionSortBy': collectionSortBy,
@@ -813,6 +821,7 @@ class ConfigModel {
     double? sfxVolume,
     Map<SfxAction, CustomSfx>? customSfx,
     bool? use12HourClock,
+    bool? usePs5ButtonGlyphs,
     String? systemSortBy,
     String? systemSortOrder,
     String? collectionSortBy,
@@ -879,6 +888,7 @@ class ConfigModel {
       sfxVolume: sfxVolume ?? this.sfxVolume,
       customSfx: customSfx ?? this.customSfx,
       use12HourClock: use12HourClock ?? this.use12HourClock,
+      usePs5ButtonGlyphs: usePs5ButtonGlyphs ?? this.usePs5ButtonGlyphs,
       systemSortBy: systemSortBy ?? this.systemSortBy,
       systemSortOrder: systemSortOrder ?? this.systemSortOrder,
       collectionSortBy: collectionSortBy ?? this.collectionSortBy,
@@ -932,6 +942,6 @@ class ConfigModel {
 
   @override
   String toString() {
-    return 'ConfigModel(romFolders: ${romFolders.length}, detectedSystems: ${detectedSystems.length}, emulators: ${emulators.length}, showGameInfo: $showGameInfo, isFullscreen: $isFullscreen, bartopExitPoweroff: $bartopExitPoweroff, scanOnStartup: $scanOnStartup, ignoreHiddenFiles: $ignoreHiddenFiles, setupCompleted: $setupCompleted, hideBottomScreen: $hideBottomScreen, videoSound: $videoSound)';
+    return 'ConfigModel(romFolders: ${romFolders.length}, detectedSystems: ${detectedSystems.length}, emulators: ${emulators.length}, showGameInfo: $showGameInfo, isFullscreen: $isFullscreen, bartopExitPoweroff: $bartopExitPoweroff, scanOnStartup: $scanOnStartup, ignoreHiddenFiles: $ignoreHiddenFiles, setupCompleted: $setupCompleted, hideBottomScreen: $hideBottomScreen, videoSound: $videoSound, usePs5ButtonGlyphs: $usePs5ButtonGlyphs)';
   }
 }

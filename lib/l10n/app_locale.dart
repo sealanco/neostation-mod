@@ -291,6 +291,9 @@ mixin AppLocale {
   static const String sfxVolumeHigh = 'sfx_volume_high';
   static const String use12HourClock = 'use_12_hour_clock';
   static const String use12HourClockSubtitle = 'use_12_hour_clock_subtitle';
+  static const String usePs5ButtonGlyphs = 'use_ps5_button_glyphs';
+  static const String usePs5ButtonGlyphsSubtitle =
+      'use_ps5_button_glyphs_subtitle';
   static const String showAchievementsBadge = 'show_achievements_badge';
   static const String showAchievementsBadgeSubtitle =
       'show_achievements_badge_subtitle';

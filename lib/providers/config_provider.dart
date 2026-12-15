@@ -46,6 +46,7 @@ class ConfigProvider extends ChangeNotifier {
 
   // Getters
   ConfigModel get config => _config;
+  bool get usePs5ButtonGlyphs => _config.usePs5ButtonGlyphs;
 
   /// Returns the list of detected systems.
   ///
@@ -70,6 +71,21 @@ class ConfigProvider extends ChangeNotifier {
 
   /// Whether any emulated systems have been successfully detected.
   bool get hasSystems => _detectedSystems.isNotEmpty;
+
+  /// Updates whether PS5 button glyphs are enabled and persists the setting.
+  Future<void> setUsePs5ButtonGlyphs(bool value) async {
+    if (_config.usePs5ButtonGlyphs == value) return;
+    try {
+      _config = _config.copyWith(usePs5ButtonGlyphs: value);
+      await ConfigService.saveConfig(_config);
+      _error = null;
+      notifyListeners();
+    } catch (e) {
+      _error = 'Error saving PS5 button glyph setting: $e';
+      _log.e('$_error');
+      notifyListeners();
+    }
+  }
 
   /// Initializes the provider by loading configuration, system metadata, and detected emulators.
   ///

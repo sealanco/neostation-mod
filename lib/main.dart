@@ -75,6 +75,7 @@ import 'package:window_manager/window_manager.dart';
 import 'package:neostation/screens/secondary_screen/secondary_screen.dart';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:file_picker/file_picker.dart';
+import 'package:neostation/widgets/gamepad_glyph.dart';
 
 // Politica personalizada para deshabilitar navegacion por teclado
 class NoFocusTraversalPolicy extends FocusTraversalPolicy {
@@ -1009,14 +1010,14 @@ class _StartupStorageErrorAppState extends State<StartupStorageErrorApp> {
                       ElevatedButton(
                         onPressed: widget.onRetry,
                         child: label(
-                          glyph('assets/images/gamepad/Xbox_A_button.png'),
+                          glyph(GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_A_button.png')),
                           AppLocale.startupStorageRetry,
                         ),
                       ),
                       TextButton(
                         onPressed: widget.onUseDefault,
                         child: label(
-                          glyph('assets/images/gamepad/Xbox_B_button.png'),
+                          glyph(GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_B_button.png')),
                           AppLocale.startupStorageUseDefault,
                         ),
                       ),

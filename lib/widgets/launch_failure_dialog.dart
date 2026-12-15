@@ -6,6 +6,7 @@ import 'package:material_symbols_icons/symbols.dart';
 import 'package:neostation/l10n/app_locale.dart';
 import 'package:neostation/services/gamepad/gamepad_navigation_manager.dart';
 import 'package:neostation/utils/gamepad_nav.dart';
+import 'package:neostation/widgets/gamepad_glyph.dart';
 
 /// Gamepad-first launch error dialog shared by the systems grid, carousel,
 /// search and the in-system game list.
@@ -229,7 +230,7 @@ class _LaunchFailureDialogState extends State<LaunchFailureDialog> {
                   width: 18.r,
                   height: 18.r,
                   child: Image.asset(
-                    'assets/images/gamepad/Xbox_A_button.png',
+                    GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_A_button.png'),
                     color: onAccent,
                     colorBlendMode: BlendMode.srcIn,
                   ),

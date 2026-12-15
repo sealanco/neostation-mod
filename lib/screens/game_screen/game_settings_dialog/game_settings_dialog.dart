@@ -22,6 +22,7 @@ import 'package:neostation/widgets/west_button_glyph.dart';
 import 'game_settings_emulator_tab.dart';
 import 'game_settings_manage_tab.dart';
 import 'game_settings_scrapping_tab.dart';
+import 'package:neostation/widgets/gamepad_glyph.dart';
 
 /// Steam-style settings dialog for a single game, reachable from the game
 /// grid, carousel, and list side action bar (or gamepad START).
@@ -516,7 +517,7 @@ class _GameSettingsDialogState extends State<GameSettingsDialog> {
           ],
           SizedBox(width: 8.r),
           GamepadControl(
-            iconPath: 'assets/images/gamepad/Xbox_B_button.png',
+            iconPath: GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_B_button.png'),
             label: AppLocale.close.getString(context),
             backgroundColor: theme.colorScheme.tertiary,
             textColor: theme.colorScheme.onTertiary,

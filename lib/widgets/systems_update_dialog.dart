@@ -13,6 +13,7 @@ import '../services/systems_update_service.dart';
 import '../data/datasources/sqlite_service.dart';
 import 'custom_notification.dart';
 import 'core_footer.dart';
+import 'package:neostation/widgets/gamepad_glyph.dart';
 
 /// Signature of [SystemsUpdateService.checkAndUpdate], so tests can drive the
 /// dialog's download states without touching the network.
@@ -266,7 +267,7 @@ class _SystemsUpdateDialogState extends State<SystemsUpdateDialog> {
                               SizedBox(height: 12.r),
                               GamepadControl(
                                 iconPath:
-                                    'assets/images/gamepad/Xbox_B_button.png',
+                                    GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_B_button.png'),
                                 label: AppLocale.cancel.getString(context),
                                 onTap: _cancelRequested ? null : _requestCancel,
                                 backgroundColor: theme.colorScheme.tertiary,
@@ -281,7 +282,7 @@ class _SystemsUpdateDialogState extends State<SystemsUpdateDialog> {
                             Expanded(
                               child: GamepadControl(
                                 iconPath:
-                                    'assets/images/gamepad/Xbox_B_button.png',
+                                    GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_B_button.png'),
                                 label: AppLocale.updateLater.getString(context),
                                 onTap: () => Navigator.of(context).pop(false),
                                 backgroundColor: theme.colorScheme.tertiary,
@@ -293,7 +294,7 @@ class _SystemsUpdateDialogState extends State<SystemsUpdateDialog> {
                               flex: 2,
                               child: GamepadControl(
                                 iconPath:
-                                    'assets/images/gamepad/Xbox_A_button.png',
+                                    GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_A_button.png'),
                                 label: AppLocale.updateNow.getString(context),
                                 onTap: _startUpdate,
                                 backgroundColor: theme.colorScheme.primary,

@@ -21,6 +21,7 @@ import 'package:neostation/widgets/confirm_action_dialog.dart';
 import 'package:neostation/widgets/core_footer.dart';
 import 'package:neostation/widgets/custom_notification.dart';
 import 'package:neostation/widgets/neo_glass.dart';
+import 'package:neostation/widgets/gamepad_glyph.dart';
 
 /// The kept copies of saves for the active save provider: one game's (from
 /// the game's Manage tab) or every game's (from the NeoSync dashboard). A
@@ -533,7 +534,7 @@ class _KeptCopiesViewState extends State<KeptCopiesView> {
       children: [
         GamepadControl(
           label: AppLocale.keptCopyRestore.getString(context),
-          iconPath: 'assets/images/gamepad/Xbox_A_button.png',
+          iconPath: GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_A_button.png'),
           onTap: canRestore ? _restore : null,
           textColor: theme.colorScheme.onTertiaryFixed,
           backgroundColor: theme.colorScheme.tertiaryFixed,
@@ -541,7 +542,7 @@ class _KeptCopiesViewState extends State<KeptCopiesView> {
         SizedBox(width: 8.r),
         GamepadControl(
           label: AppLocale.delete.getString(context),
-          iconPath: 'assets/images/gamepad/Xbox_X_button.png',
+          iconPath: GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_X_button.png'),
           onTap: canDelete ? _delete : null,
           textColor: theme.colorScheme.onTertiaryFixed,
           backgroundColor: theme.colorScheme.tertiaryFixed,

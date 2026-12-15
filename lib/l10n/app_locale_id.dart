@@ -317,6 +317,9 @@ const Map<String, dynamic> appLocaleId = {
   AppLocale.use12HourClock: 'Format 12 Jam',
   AppLocale.use12HourClockSubtitle:
       'Tampilkan jam dalam format 12 jam dengan AM/PM, bukan 24 jam',
+  AppLocale.usePs5ButtonGlyphs: 'Use PlayStation Button Prompts',
+  AppLocale.usePs5ButtonGlyphsSubtitle:
+      'Show PlayStation button icons (Cross, Circle, Square, Triangle) instead of Xbox prompts',
   AppLocale.showAchievementsBadge: 'Lencana Prestasi',
   AppLocale.showAchievementsBadgeSubtitle:
       'Tampilkan jumlah prestasi pada gim yang cocok dengan RetroAchievements',

@@ -325,6 +325,9 @@ const Map<String, dynamic> appLocalePt = {
   AppLocale.use12HourClock: 'Relógio de 12 horas',
   AppLocale.use12HourClockSubtitle:
       'Mostrar o relógio no formato de 12 horas com AM/PM em vez de 24 horas',
+  AppLocale.usePs5ButtonGlyphs: 'Usar ícones de botões PlayStation',
+  AppLocale.usePs5ButtonGlyphsSubtitle:
+      'Mostrar ícones de botões PlayStation (Cruz, Círculo, Quadrado, Triângulo) em vez de Xbox',
   AppLocale.showAchievementsBadge: 'Emblemas de conquistas',
   AppLocale.showAchievementsBadgeSubtitle: 'Mostrar o número de conquistas nos jogos associados ao RetroAchievements',
   AppLocale.showCloudSyncIcon: 'Ícone de salvamento na nuvem',

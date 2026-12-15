@@ -264,6 +264,7 @@ class GeneralSettingsContentState extends State<GeneralSettingsContent>
     count++; // SFX volume (dimmed, but still navigable, while SFX are off)
     count++; // Custom sounds
     count++; // 12-Hour Clock
+    count++; // Use PS5 Button Glyphs
     count++; // Ignore leading articles in game sorting
     count++; // Play preview videos
     count++; // Show subfolders (every system)
@@ -440,6 +441,15 @@ class GeneralSettingsContentState extends State<GeneralSettingsContent>
     if (index == currentItemIndex) {
       configProvider.updateUse12HourClock(
         !configProvider.config.use12HourClock,
+      );
+      return;
+    }
+    currentItemIndex++;
+
+    // Protocol: PlayStation Button Glyphs.
+    if (index == currentItemIndex) {
+      configProvider.updateUsePs5ButtonGlyphs(
+        !configProvider.config.usePs5ButtonGlyphs,
       );
       return;
     }
@@ -869,6 +879,32 @@ class GeneralSettingsContentState extends State<GeneralSettingsContent>
                         context
                             .read<SqliteConfigProvider>()
                             .updateUse12HourClock(value);
+                      },
+                      activeColor: theme.colorScheme.primary,
+                    ),
+                  );
+                }(),
+
+                // Setting: PlayStation Button Glyphs.
+                SizedBox(height: 12.r),
+                () {
+                  final index = currentItemIdx++;
+                  return SettingRow(
+                    key: _itemKeys[index],
+                    onTap: () => selectItem(index),
+                    focused:
+                        widget.isContentFocused &&
+                        widget.selectedContentIndex == index,
+                    title: AppLocale.usePs5ButtonGlyphs.getString(context),
+                    subtitle: AppLocale.usePs5ButtonGlyphsSubtitle.getString(
+                      context,
+                    ),
+                    trailing: CustomToggleSwitch(
+                      value: config.usePs5ButtonGlyphs,
+                      onChanged: (value) {
+                        context
+                            .read<SqliteConfigProvider>()
+                            .updateUsePs5ButtonGlyphs(value);
                       },
                       activeColor: theme.colorScheme.primary,
                     ),

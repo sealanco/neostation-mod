@@ -316,6 +316,9 @@ const Map<String, dynamic> appLocaleEn = {
   AppLocale.use12HourClock: 'Use 12-Hour Clock',
   AppLocale.use12HourClockSubtitle:
       'Show the clock in 12-hour format with AM/PM instead of 24-hour',
+  AppLocale.usePs5ButtonGlyphs: 'Use PlayStation Button Prompts',
+  AppLocale.usePs5ButtonGlyphsSubtitle:
+      'Show PlayStation button icons (Cross, Circle, Square, Triangle) instead of Xbox prompts',
   AppLocale.showAchievementsBadge: 'Achievement Badges',
   AppLocale.showAchievementsBadgeSubtitle:
       'Show the achievement count on games matched to RetroAchievements',

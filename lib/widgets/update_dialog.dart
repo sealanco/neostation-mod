@@ -11,6 +11,7 @@ import 'package:neostation/utils/gamepad_nav.dart';
 import '../services/update_service.dart';
 import 'custom_notification.dart';
 import 'core_footer.dart';
+import 'package:neostation/widgets/gamepad_glyph.dart';
 
 /// Downloads and installs an app update; see [UpdateService.downloadAndInstall].
 typedef UpdateRunner = Future<UpdateOutcome> Function(
@@ -287,7 +288,7 @@ class _UpdateDialogState extends State<UpdateDialog> {
                               SizedBox(height: 12.r),
                               GamepadControl(
                                 iconPath:
-                                    'assets/images/gamepad/Xbox_B_button.png',
+                                    GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_B_button.png'),
                                 label: AppLocale.cancel.getString(context),
                                 onTap: _cancelRequested ? null : _requestCancel,
                                 backgroundColor: theme.colorScheme.tertiary,
@@ -303,7 +304,7 @@ class _UpdateDialogState extends State<UpdateDialog> {
                             Expanded(
                               child: GamepadControl(
                                 iconPath:
-                                    'assets/images/gamepad/Xbox_B_button.png',
+                                    GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_B_button.png'),
                                 label: AppLocale.updateLater.getString(context),
                                 onTap: () => Navigator.of(context).pop(false),
                                 backgroundColor: theme.colorScheme.tertiary,
@@ -315,7 +316,7 @@ class _UpdateDialogState extends State<UpdateDialog> {
                               flex: 2,
                               child: GamepadControl(
                                 iconPath:
-                                    'assets/images/gamepad/Xbox_A_button.png',
+                                    GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_A_button.png'),
                                 label: AppLocale.updateNow.getString(context),
                                 onTap: _startUpdate,
                                 backgroundColor: theme.colorScheme.primary,

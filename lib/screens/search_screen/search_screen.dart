@@ -41,6 +41,7 @@ import 'package:neostation/widgets/launch_failure_dialog.dart';
 import 'package:neostation/screens/game_screen/game_settings_dialog/romm_match_picker_dialog.dart';
 import 'package:neostation/screens/game_screen/my_games_list.dart';
 import 'package:neostation/utils/user_data_move_guard.dart';
+import 'package:neostation/widgets/gamepad_glyph.dart';
 
 /// Opens [SearchScreen], then the game list for a result picked with "Go to
 /// game".
@@ -1627,7 +1628,7 @@ class _SearchScreenState extends State<SearchScreen> {
           ),
           SizedBox(width: 8.r),
           GamepadControl(
-            iconPath: 'assets/images/gamepad/Xbox_B_button.png',
+            iconPath: GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_B_button.png'),
             label: AppLocale.back.getString(context),
             backgroundColor: scheme.tertiary,
             textColor: scheme.onTertiary,

@@ -1,3 +1,4 @@
+import 'package:neostation/widgets/gamepad_glyph.dart';
 part of '../ra_content.dart';
 
 /// The signed-out login card: the username/API-key form, the "what is
@@ -149,7 +150,7 @@ extension _LoginForm on _RAContentState {
     final button = FittedBox(
       fit: BoxFit.scaleDown,
       child: GamepadControl(
-        iconPath: selected ? 'assets/images/gamepad/Xbox_A_button.png' : null,
+        iconPath: selected ? GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_A_button.png') : null,
         label: label,
         onTap: onTap,
         busy: busy,

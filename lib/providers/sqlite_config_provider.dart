@@ -226,6 +226,7 @@ class SqliteConfigProvider extends ChangeNotifier with WidgetsBindingObserver {
   bool get hasDetectedSystems => _detectedSystems.isNotEmpty;
   bool get initialized => _initialized;
   bool get isFullscreen => _config.isFullscreen;
+  bool get usePs5ButtonGlyphs => _config.usePs5ButtonGlyphs;
   bool get hasAllFilesAccess => _hasAllFilesAccess;
   Set<String> get hiddenSystemFolders => _hiddenSystems;
 
@@ -563,6 +564,15 @@ class SqliteConfigProvider extends ChangeNotifier with WidgetsBindingObserver {
       _scansIdle?.complete();
       _scansIdle = null;
     }
+  }
+
+  /// Updates whether PS5 button glyphs are enabled and persists the setting.
+  Future<void> updateUsePs5ButtonGlyphs(bool value) async {
+    if (_config.usePs5ButtonGlyphs == value) return;
+    final previous = _config;
+    _config = _config.copyWith(usePs5ButtonGlyphs: value);
+    _notify();
+    await _saveOrRevert(previous);
   }
 
   void clearError() {

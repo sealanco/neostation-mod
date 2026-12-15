@@ -1,3 +1,4 @@
+import 'package:neostation/widgets/gamepad_glyph.dart';
 part of '../system_emulator_settings_dialog.dart';
 
 /// Emulator-list row builders for the settings dialog.
@@ -683,7 +684,7 @@ extension _RowBuilders on _SystemEmulatorSettingsDialogState {
                                       height: 12.r,
                                       width: 12.r,
                                       child: Image.asset(
-                                        'assets/images/gamepad/Xbox_A_button.png',
+                                        GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_A_button.png'),
                                         color: Theme.of(context)
                                             .colorScheme
                                             .onSurface,
@@ -974,7 +975,7 @@ extension _RowBuilders on _SystemEmulatorSettingsDialogState {
                                   height: 12.r,
                                   width: 12.r,
                                   child: Image.asset(
-                                    'assets/images/gamepad/Xbox_A_button.png',
+                                    GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_A_button.png'),
                                     color: theme.colorScheme.onTertiary,
                                     colorBlendMode: BlendMode.srcIn,
                                   ),

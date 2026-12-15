@@ -10,6 +10,7 @@ import 'package:neostation/services/gamepad/gamepad_navigation_manager.dart';
 import 'package:neostation/utils/cloud_path_builder.dart';
 import 'package:neostation/utils/gamepad_nav.dart';
 import 'package:neostation/widgets/core_footer.dart';
+import 'package:neostation/widgets/gamepad_glyph.dart';
 
 /// Which selector an in-dialog option list is choosing a value for.
 enum _Picking { system, emulator }
@@ -315,7 +316,7 @@ class _CustomSaveFoldersDialogState extends State<CustomSaveFoldersDialog> {
           children: [
             GamepadControl(
               label: AppLocale.select.getString(context),
-              iconPath: 'assets/images/gamepad/Xbox_A_button.png',
+              iconPath: GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_A_button.png'),
               onTap: _activate,
               textColor: theme.colorScheme.onPrimary,
               backgroundColor: theme.colorScheme.primary,
@@ -325,7 +326,7 @@ class _CustomSaveFoldersDialogState extends State<CustomSaveFoldersDialog> {
               label: picking == null
                   ? AppLocale.close.getString(context)
                   : AppLocale.back.getString(context),
-              iconPath: 'assets/images/gamepad/Xbox_B_button.png',
+              iconPath: GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_B_button.png'),
               onTap: _back,
               textColor: theme.colorScheme.onTertiary,
               backgroundColor: theme.colorScheme.tertiary,

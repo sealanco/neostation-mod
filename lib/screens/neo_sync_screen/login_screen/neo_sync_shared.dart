@@ -6,6 +6,7 @@ import 'package:neostation/services/sfx_service.dart';
 import 'package:neostation/themes/corner_radii.dart';
 import 'package:neostation/widgets/core_footer.dart';
 import 'package:neostation/widgets/neo_glass.dart';
+import 'package:neostation/widgets/gamepad_glyph.dart';
 
 /// Shared bottom "back" button used by every NeoSync sub-view.
 ///
@@ -20,7 +21,7 @@ class NeoSyncBackButton extends StatelessWidget {
     final theme = Theme.of(context);
     return GamepadControl(
       label: AppLocale.back.getString(context),
-      iconPath: 'assets/images/gamepad/Xbox_B_button.png',
+      iconPath: GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_B_button.png'),
       onTap: () {
         SfxService().playBackSound();
         onTap();
@@ -45,7 +46,7 @@ class NeoSyncLogoutButton extends StatelessWidget {
     final theme = Theme.of(context);
     return GamepadControl(
       label: AppLocale.logout.getString(context),
-      iconPath: 'assets/images/gamepad/Xbox_X_button.png',
+      iconPath: GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_X_button.png'),
       onTap: () {
         SfxService().playNavSound();
         onTap();

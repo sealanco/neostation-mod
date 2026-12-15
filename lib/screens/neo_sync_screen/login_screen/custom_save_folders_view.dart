@@ -30,6 +30,7 @@ import '../../app_screen.dart';
 import 'custom_save_folders_panel.dart';
 import 'neo_sync_shared.dart';
 import '../../../utils/auto_folder_upload_notice.dart';
+import 'package:neostation/widgets/gamepad_glyph.dart';
 
 /// Full-screen Custom Save Folders view.
 ///
@@ -692,7 +693,7 @@ class _CustomSaveFoldersViewState extends State<CustomSaveFoldersView> {
               if (busy) ...[
                 GamepadControl(
                   label: AppLocale.stop.getString(context),
-                  iconPath: 'assets/images/gamepad/Xbox_X_button.png',
+                  iconPath: GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_X_button.png'),
                   onTap: _stopUpload,
                   textColor: theme.colorScheme.onTertiaryFixed,
                   backgroundColor: theme.colorScheme.tertiaryFixed,
@@ -701,7 +702,7 @@ class _CustomSaveFoldersViewState extends State<CustomSaveFoldersView> {
               ] else ...[
                 GamepadControl(
                   label: AppLocale.customSaveFolderConfigure.getString(context),
-                  iconPath: 'assets/images/gamepad/Xbox_Y_button.png',
+                  iconPath: GamepadGlyphAssets.of(context, 'assets/images/gamepad/Xbox_Y_button.png'),
                   onTap: _checking ? null : _openConfigDialog,
                   textColor: theme.colorScheme.onTertiaryFixed,
                   backgroundColor: theme.colorScheme.tertiaryFixed,
