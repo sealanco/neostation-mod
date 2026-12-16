@@ -9,6 +9,7 @@ import 'package:neostation/services/sfx_service.dart';
 import 'package:neostation/widgets/confirm_action_dialog.dart';
 import 'package:neostation/widgets/custom_notification.dart';
 
+import 'extra_sources_dialog.dart';
 import 'neoassets/neoassets_brand.dart';
 import 'neoassets/neoassets_login_dialog.dart';
 import 'neoassets/neoassets_settings_content.dart';
@@ -215,7 +216,22 @@ class MetadataSettingsContentState extends State<MetadataSettingsContent> {
   // ==========================================
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      Expanded(child: _buildProvider(context)),
+      TextButton.icon(
+        icon: const Icon(Symbols.add_photo_alternate_rounded),
+        label: const Text('TheGamesDB & SteamGridDB'),
+        onPressed: () => showDialog<void>(
+          context: context,
+          builder: (_) => const ExtraSourcesDialog(),
+        ),
+      ),
+    ],
+  );
+
+  Widget _buildProvider(BuildContext context) {
     switch (_mode) {
       case _Mode.loading:
         return const Center(child: CircularProgressIndicator());
