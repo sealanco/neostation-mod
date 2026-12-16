@@ -97,9 +97,7 @@ class GapFillService {
                 if (game != null) {
                   final overview = '${game['overview'] ?? ''}';
                   if (needsText && overview.isNotEmpty) {
-                    final date = DateTime.tryParse(
-                      '${game['release_date']}',
-                    );
+                    final date = DateTime.tryParse('${game['release_date']}');
                     changed = await GameLibraryRepository.fillGameMetadataGaps({
                       'filename': filename,
                       'real_name': '${game['game_title']}',

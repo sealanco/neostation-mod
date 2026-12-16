@@ -42,15 +42,54 @@ class TheGamesDbClient {
   /// NeoStation system id to TheGamesDB platform id. Unlisted systems are
   /// skipped rather than searched across every platform.
   static const Map<String, int> platforms = {
-    'nes': 7, 'fc': 7, 'snes': 6, 'sfc': 6, 'n64': 3, 'gc': 2, 'wii': 9,
-    'wiiu': 38, 'switch': 4971, 'gb': 4, 'gbc': 41, 'gba': 5, 'ds': 8,
-    '3ds': 4912, 'ps1': 10, 'ps2': 11, 'ps3': 12, 'psp': 13, 'vita': 39,
-    'xbox': 14, 'xbox360': 15, 'genesis': 18, 'md': 36, 'sms': 35, 'gg': 20,
-    'sat': 17, 'dc': 16, 'scd': 21, 'mcd': 21, '32x': 33, 'arc': 23,
-    'mame': 23, 'fbneo': 23, 'neogeo': 24, 'tg16': 34, 'pce': 34,
-    '2600': 22, '5200': 26, '7800': 27, 'lynx': 4924, 'jag': 28,
-    '3do': 25, 'c64': 40, 'msx': 4929, 'ngp': 4922, 'ngpc': 4923,
-    'ws': 4925, 'wsc': 4926,
+    'nes': 7,
+    'fc': 7,
+    'snes': 6,
+    'sfc': 6,
+    'n64': 3,
+    'gc': 2,
+    'wii': 9,
+    'wiiu': 38,
+    'switch': 4971,
+    'gb': 4,
+    'gbc': 41,
+    'gba': 5,
+    'ds': 8,
+    '3ds': 4912,
+    'ps1': 10,
+    'ps2': 11,
+    'ps3': 12,
+    'psp': 13,
+    'vita': 39,
+    'xbox': 14,
+    'xbox360': 15,
+    'genesis': 18,
+    'md': 36,
+    'sms': 35,
+    'gg': 20,
+    'sat': 17,
+    'dc': 16,
+    'scd': 21,
+    'mcd': 21,
+    '32x': 33,
+    'arc': 23,
+    'mame': 23,
+    'fbneo': 23,
+    'neogeo': 24,
+    'tg16': 34,
+    'pce': 34,
+    '2600': 22,
+    '5200': 26,
+    '7800': 27,
+    'lynx': 4924,
+    'jag': 28,
+    '3do': 25,
+    'c64': 40,
+    'msx': 4929,
+    'ngp': 4922,
+    'ngpc': 4923,
+    'ws': 4925,
+    'wsc': 4926,
   };
 
   Future<Map<String, dynamic>?> _get(String path, Map<String, String> query) =>
@@ -150,10 +189,11 @@ class SteamGridDbClient {
     const endpoints = {'box2D': 'grids', 'fanart': 'heroes', 'wheel': 'logos'};
     for (final e in endpoints.entries) {
       if (!wanted.contains(e.key)) continue;
-      final list = await _list(
-        [e.value, 'game', id],
-        e.key == 'box2D' ? {'dimensions': '600x900'} : null,
-      );
+      final list = await _list([
+        e.value,
+        'game',
+        id,
+      ], e.key == 'box2D' ? {'dimensions': '600x900'} : null);
       if (list.isNotEmpty) found[e.key] = '${list.first['url']}';
     }
     return found;
