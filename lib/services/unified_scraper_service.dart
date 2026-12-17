@@ -52,7 +52,19 @@ class UnifiedScraperService {
         (cfg['enable_steamgriddb'] as bool? ?? true) &&
         await SteamGridDbService.isConfigured();
 
+    bool isNetworkError(Object e) {
+      final msg = e.toString().toLowerCase();
+      return msg.contains('socketexception') ||
+          msg.contains('failed host lookup') ||
+          msg.contains('network is unreachable') ||
+          msg.contains('no address associated with hostname') ||
+          msg.contains('connection refused') ||
+          msg.contains('connection timed out') ||
+          msg.contains('clientexception');
+    }
+
     bool anySuccess = false;
+    bool hadNetworkError = false;
     String lastMessage = AppLocale.scrapeGameNotFound;
 
     if (useSs) {
@@ -117,6 +129,7 @@ class UnifiedScraperService {
           }
         }
       } catch (e) {
+        if (isNetworkError(e)) hadNetworkError = true;
         _log.w('TheGamesDB step failed for $romName: $e');
       }
     }
@@ -149,6 +162,7 @@ class UnifiedScraperService {
           }
         }
       } catch (e) {
+        if (isNetworkError(e)) hadNetworkError = true;
         _log.w('SteamGridDB step failed for $romName: $e');
       }
     }
@@ -158,6 +172,18 @@ class UnifiedScraperService {
       await ScraperRepository.markGameFullyScraped(appSystemId, romName);
       onProgress?.call(lastMessage, 1.0);
       return {'success': true, 'message': lastMessage};
+    }
+
+    if (!anySuccess &&
+        hadNetworkError &&
+        lastMessage == AppLocale.scrapeGameNotFound) {
+      return {'success': false, 'message': AppLocale.scrapeUnexpectedError};
+    }
+
+    if (!anySuccess &&
+        hadNetworkError &&
+        lastMessage == AppLocale.scrapeGameNotFound) {
+      return {'success': false, 'message': AppLocale.scrapeUnexpectedError};
     }
 
     return {'success': false, 'message': lastMessage};
@@ -264,18 +290,28 @@ class UnifiedScraperService {
           progress: 0.1,
         );
 
+        final itemIndex = queue.indexOf(item) + 1;
+        final totalItems = queue.length;
+        final romFilename = item['filename'] as String;
+        final sysLabel = item['systemName'] as String;
+        _log.i(
+          'Multi-provider scrapeAllRoms [$itemIndex/$totalItems] starting: '
+          'system=$sysLabel, rom=$romFilename',
+        );
+
         final res = await scrapeSingleGame(
           appSystemId: item['appSystemId'] as String,
-          romName: item['filename'] as String,
+          romName: romFilename,
           systemFolder: item['systemFolder'] as String,
           romPath: item['romPath'] as String,
           gameName: item['titleName'] as String?,
           forceOverwrite: forceOverwrite,
           onProgress: (status, p) {
+            final verboseStatus = '[$itemIndex/$totalItems] $status';
             scrapingProvider.updateThreadProgress(
               threadId: 1,
-              gameName: item['filename'] as String,
-              systemName: item['systemName'] as String,
+              gameName: romFilename,
+              systemName: sysLabel,
               isActive: true,
               status: ThreadStatus.active,
               currentStep: p < 0.5
@@ -283,6 +319,11 @@ class UnifiedScraperService {
                   : ThreadProcessingStep.downloadingImages,
               progress: p,
             );
+            if (p == 0.25 || p == 0.55 || p == 0.85 || p == 1.0) {
+              _log.d(
+                'Multi-provider scrapeAllRoms [$itemIndex/$totalItems] $romFilename -> $verboseStatus (${(p * 100).round()}%)',
+              );
+            }
           },
         );
 
