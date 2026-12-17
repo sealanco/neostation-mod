@@ -8,7 +8,6 @@ import 'package:neostation/l10n/app_locale.dart';
 import 'package:neostation/models/neo_sync_models.dart';
 import 'package:neostation/services/gamepad/gamepad_navigation_manager.dart';
 import 'package:neostation/utils/gamepad_nav.dart';
-import 'package:neostation/widgets/gamepad_glyph_image.dart';
 
 /// Delete Cloud Save Dialog with Gamepad Navigation
 class DeleteCloudSaveDialog extends StatefulWidget {
@@ -330,7 +329,7 @@ class _DeleteCloudSaveDialogState extends State<DeleteCloudSaveDialog> {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                GamepadGlyphImage(
+                Image.asset(
                   'assets/images/gamepad/Xbox_B_button.png',
                   width: 14.r,
                   height: 14.r,
@@ -369,7 +368,7 @@ class _DeleteCloudSaveDialogState extends State<DeleteCloudSaveDialog> {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                GamepadGlyphImage(
+                Image.asset(
                   'assets/images/gamepad/Xbox_A_button.png',
                   width: 14.r,
                   height: 14.r,
@@ -501,7 +500,7 @@ class _SuccessDialogState extends State<SuccessDialog> {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              GamepadGlyphImage(
+              Image.asset(
                 'assets/images/gamepad/Xbox_A_button.png',
                 width: 16.r,
                 height: 16.r,
@@ -638,7 +637,7 @@ class _ErrorDialogState extends State<ErrorDialog> {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              GamepadGlyphImage(
+              Image.asset(
                 'assets/images/gamepad/Xbox_A_button.png',
                 width: 16.r,
                 height: 16.r,

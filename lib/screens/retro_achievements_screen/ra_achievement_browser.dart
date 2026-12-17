@@ -14,8 +14,6 @@ import '../../providers/retro_achievements_provider.dart';
 import '../../widgets/ra_earned_badge.dart';
 import '../../utils/custom_scroll_behavior.dart';
 
-import 'package:neostation/widgets/gamepad_glyph_image.dart';
-
 class RaAchievementBrowser extends StatefulWidget {
   final GameInfoAndUserProgress info;
   final int? highlightId;
@@ -624,7 +622,7 @@ class RaAchievementBrowserState extends State<RaAchievementBrowser> {
                 icon: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    GamepadGlyphImage(
+                    Image.asset(
                       'assets/images/gamepad/Xbox_A_button.png',
                       width: 18.r,
                       height: 18.r,

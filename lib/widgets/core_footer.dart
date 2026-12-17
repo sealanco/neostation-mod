@@ -5,8 +5,6 @@ import 'package:neostation/app_version.dart';
 
 import '../themes/corner_radii.dart';
 
-import 'package:neostation/widgets/gamepad_glyph_image.dart';
-
 /// Height of every [CoreFooter] strip, in logical (pre-`.r`) units.
 ///
 /// Exposed so screens that float the footer over their content can pad the
@@ -211,7 +209,7 @@ class GamepadControl extends StatelessWidget {
                 SizedBox(
                   width: 18.r,
                   height: 18.r,
-                  child: GamepadGlyphImage(
+                  child: Image.asset(
                     iconPath,
                     color: contentColor,
                     colorBlendMode: BlendMode.srcIn,

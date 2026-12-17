@@ -1,22 +1,21 @@
 import '../repositories/scraper_repository.dart';
 import 'logger_service.dart';
+import 'multi_provider_api_keys_service.dart';
 import 'neoassets_scraper/neoassets_scrape_service.dart';
 import 'screenscraper_service.dart';
+import 'unified_scraper_service.dart';
 
-/// The metadata providers a user can scrape with. Only one is signed in at a
-/// time: signing in to one signs the other out.
-enum MetadataProviderKind { neoAssets, screenScraper }
+/// The metadata providers a user can scrape with. Only one session provider
+/// is signed in at a time: signing in to one signs the other out, while
+/// TheGamesDB and SteamGridDB can be configured with API keys and combined
+/// alongside ScreenScraper.
+enum MetadataProviderKind { neoAssets, screenScraper, theGamesDb, steamGridDb }
 
-/// Routes "scrape this game" and the signed-in checks to whichever metadata
-/// provider the user chose in Settings → Metadata.
-///
-/// Both providers write the same metadata table and media folders, so the
-/// rest of the app never needs to know which one filled them.
+/// Routes "scrape this game" and the signed-in checks to the active provider
+/// or the combined multi-provider pipeline.
 class MetadataProviderService {
   MetadataProviderService._();
 
-  /// The provider with a stored session, or null when signed out of both.
-  /// NeoAssets wins if both somehow hold one.
   static Future<MetadataProviderKind?> active() async {
     if (await NeoAssetsScrapeService.isSignedIn()) {
       return MetadataProviderKind.neoAssets;
@@ -24,17 +23,22 @@ class MetadataProviderService {
     if (await ScreenScraperService.hasSavedCredentials()) {
       return MetadataProviderKind.screenScraper;
     }
+    if (await MultiProviderApiKeysService.hasTheGamesDbKey()) {
+      return MetadataProviderKind.theGamesDb;
+    }
+    if (await MultiProviderApiKeysService.hasSteamGridDbKey()) {
+      return MetadataProviderKind.steamGridDb;
+    }
     return null;
   }
 
-  static Future<bool> hasActiveSession() async => (await active()) != null;
+  static Future<bool> hasActiveSession() async =>
+      (await active()) != null ||
+      await UnifiedScraperService.hasAnyAuthenticatedProvider();
 
-  /// Whether the active provider can search for a game by hand (Identify…).
   static Future<bool> supportsIdentify() async =>
       (await active()) == MetadataProviderKind.screenScraper;
 
-  /// Scrapes one game with the active provider. Same result shape as
-  /// [ScreenScraperService.scrapeSingleGame].
   static Future<Map<String, dynamic>> scrapeSingleGame({
     required String appSystemId,
     required String romName,
@@ -55,7 +59,7 @@ class MetadataProviderService {
         forceOverwrite: forceOverwrite,
       );
     }
-    return ScreenScraperService.scrapeSingleGame(
+    return UnifiedScraperService.scrapeSingleGame(
       appSystemId: appSystemId,
       romName: romName,
       systemFolder: systemFolder,
@@ -66,10 +70,6 @@ class MetadataProviderService {
     );
   }
 
-  /// Retitles games matched by NeoAssets with their [language] release's
-  /// title, so names follow the app language without a rescrape.
-  /// Descriptions need nothing: every language is stored and the one shown
-  /// is picked at display time. Returns how many titles changed.
   static Future<int> syncTitlesToLanguage(String language) async {
     try {
       return await ScraperRepository.applyRegionalNames(language);
@@ -79,13 +79,16 @@ class MetadataProviderService {
     }
   }
 
-  /// Signs out of [kind], leaving the other provider untouched.
   static Future<void> signOut(MetadataProviderKind kind) async {
     switch (kind) {
       case MetadataProviderKind.neoAssets:
         await NeoAssetsScrapeService.signOut();
       case MetadataProviderKind.screenScraper:
         await ScreenScraperService.clearCredentials();
+      case MetadataProviderKind.theGamesDb:
+        await MultiProviderApiKeysService.setTheGamesDbApiKey('');
+      case MetadataProviderKind.steamGridDb:
+        await MultiProviderApiKeysService.setSteamGridDbApiKey('');
     }
   }
 }

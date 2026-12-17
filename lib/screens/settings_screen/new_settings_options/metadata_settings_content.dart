@@ -3,13 +3,16 @@ import 'package:flutter_localization/flutter_localization.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:neostation/l10n/app_locale.dart';
+import 'package:provider/provider.dart';
+import 'package:neostation/providers/scraping_provider.dart';
 import 'package:neostation/services/metadata_provider_service.dart';
+import 'package:neostation/services/multi_provider_api_keys_service.dart';
+import 'package:neostation/services/unified_scraper_service.dart';
 import 'package:neostation/services/neoassets_scraper/neoassets_scrape_service.dart';
 import 'package:neostation/services/sfx_service.dart';
 import 'package:neostation/widgets/confirm_action_dialog.dart';
 import 'package:neostation/widgets/custom_notification.dart';
 
-import 'extra_sources_dialog.dart';
 import 'neoassets/neoassets_brand.dart';
 import 'neoassets/neoassets_login_dialog.dart';
 import 'neoassets/neoassets_settings_content.dart';
@@ -216,22 +219,7 @@ class MetadataSettingsContentState extends State<MetadataSettingsContent> {
   // ==========================================
 
   @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      Expanded(child: _buildProvider(context)),
-      TextButton.icon(
-        icon: const Icon(Symbols.add_photo_alternate_rounded),
-        label: const Text('TheGamesDB & SteamGridDB'),
-        onPressed: () => showDialog<void>(
-          context: context,
-          builder: (_) => const ExtraSourcesDialog(),
-        ),
-      ),
-    ],
-  );
-
-  Widget _buildProvider(BuildContext context) {
+  Widget build(BuildContext context) {
     switch (_mode) {
       case _Mode.loading:
         return const Center(child: CircularProgressIndicator());
@@ -325,6 +313,8 @@ class MetadataSettingsContentState extends State<MetadataSettingsContent> {
               ],
             ),
           ),
+          SizedBox(height: 8.r),
+          _MultiProviderApiKeysPanel(onKeysChanged: _resolveMode),
           SizedBox(height: 8.r),
           _ComparisonTable(),
           SizedBox(height: 8.r),
@@ -636,6 +626,223 @@ class _ComparisonTable extends StatelessWidget {
                 ),
               ],
             ),
+        ],
+      ),
+    );
+  }
+}
+
+class _MultiProviderApiKeysPanel extends StatefulWidget {
+  final VoidCallback? onKeysChanged;
+
+  const _MultiProviderApiKeysPanel({this.onKeysChanged});
+
+  @override
+  State<_MultiProviderApiKeysPanel> createState() =>
+      _MultiProviderApiKeysPanelState();
+}
+
+class _MultiProviderApiKeysPanelState
+    extends State<_MultiProviderApiKeysPanel> {
+  final TextEditingController _tgdbController = TextEditingController();
+  final TextEditingController _sgdbController = TextEditingController();
+
+  bool _enableScreenScraper = true;
+  bool _enableTheGamesDb = true;
+  bool _enableSteamGridDb = true;
+  bool _downloadBoxart = true;
+  bool _downloadWallpapers = true;
+  bool _downloadLogos = true;
+  bool _downloadScreenshots = true;
+  bool _downloadVideos = true;
+  bool _downloadIcons = true;
+  bool _saving = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  @override
+  void dispose() {
+    _tgdbController.dispose();
+    _sgdbController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _load() async {
+    final cfg = await MultiProviderApiKeysService.loadConfig();
+    if (!mounted) return;
+    setState(() {
+      _tgdbController.text = cfg['thegamesdb_api_key']?.toString() ?? '';
+      _sgdbController.text = cfg['steamgriddb_api_key']?.toString() ?? '';
+      _enableScreenScraper = cfg['enable_screenscraper'] as bool? ?? true;
+      _enableTheGamesDb = cfg['enable_thegamesdb'] as bool? ?? true;
+      _enableSteamGridDb = cfg['enable_steamgriddb'] as bool? ?? true;
+      _downloadBoxart = cfg['download_boxart'] as bool? ?? true;
+      _downloadWallpapers = cfg['download_wallpapers'] as bool? ?? true;
+      _downloadLogos = cfg['download_logos'] as bool? ?? true;
+      _downloadScreenshots = cfg['download_screenshots'] as bool? ?? true;
+      _downloadVideos = cfg['download_videos'] as bool? ?? true;
+      _downloadIcons = cfg['download_icons'] as bool? ?? true;
+    });
+  }
+
+  Future<void> _saveKeysAndOptions() async {
+    setState(() => _saving = true);
+    final ok = await MultiProviderApiKeysService.saveConfig({
+      'thegamesdb_api_key': _tgdbController.text.trim(),
+      'steamgriddb_api_key': _sgdbController.text.trim(),
+      'enable_screenscraper': _enableScreenScraper,
+      'enable_thegamesdb': _enableTheGamesDb,
+      'enable_steamgriddb': _enableSteamGridDb,
+      'download_boxart': _downloadBoxart,
+      'download_wallpapers': _downloadWallpapers,
+      'download_logos': _downloadLogos,
+      'download_screenshots': _downloadScreenshots,
+      'download_videos': _downloadVideos,
+      'download_icons': _downloadIcons,
+    });
+    if (!mounted) return;
+    setState(() => _saving = false);
+    AppNotification.showNotification(
+      context,
+      ok
+          ? 'Saved TheGamesDB & SteamGridDB API settings.'
+          : 'Failed to save API settings.',
+      type: ok ? NotificationType.success : NotificationType.error,
+    );
+    widget.onKeysChanged?.call();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final onSurface = theme.colorScheme.onSurface;
+    return Container(
+      padding: EdgeInsets.all(10.r),
+      decoration: BoxDecoration(
+        color: theme.cardColor.withValues(alpha: 0.25),
+        borderRadius: BorderRadius.circular(12.r),
+        border: Border.all(color: onSurface.withValues(alpha: 0.12)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'TheGamesDB & SteamGridDB API Keys',
+            style: TextStyle(
+              fontSize: 11.r,
+              fontWeight: FontWeight.bold,
+              color: onSurface,
+            ),
+          ),
+          SizedBox(height: 6.r),
+          TextField(
+            controller: _tgdbController,
+            obscureText: true,
+            style: TextStyle(fontSize: 9.r, color: onSurface),
+            decoration: const InputDecoration(
+              labelText: 'TheGamesDB API Key',
+              hintText: 'Enter TheGamesDB v1 API key',
+              isDense: true,
+            ),
+          ),
+          SizedBox(height: 6.r),
+          TextField(
+            controller: _sgdbController,
+            obscureText: true,
+            style: TextStyle(fontSize: 9.r, color: onSurface),
+            decoration: const InputDecoration(
+              labelText: 'SteamGridDB API Key',
+              hintText: 'Enter SteamGridDB v2 Bearer token',
+              isDense: true,
+            ),
+          ),
+          SizedBox(height: 8.r),
+          Wrap(
+            spacing: 8.r,
+            runSpacing: 4.r,
+            children: [
+              FilterChip(
+                label: Text('ScreenScraper', style: TextStyle(fontSize: 8.r)),
+                selected: _enableScreenScraper,
+                onSelected: (v) => setState(() => _enableScreenScraper = v),
+              ),
+              FilterChip(
+                label: Text('TheGamesDB', style: TextStyle(fontSize: 8.r)),
+                selected: _enableTheGamesDb,
+                onSelected: (v) => setState(() => _enableTheGamesDb = v),
+              ),
+              FilterChip(
+                label: Text('SteamGridDB', style: TextStyle(fontSize: 8.r)),
+                selected: _enableSteamGridDb,
+                onSelected: (v) => setState(() => _enableSteamGridDb = v),
+              ),
+            ],
+          ),
+          SizedBox(height: 6.r),
+          Wrap(
+            spacing: 6.r,
+            runSpacing: 2.r,
+            children: [
+              FilterChip(
+                label: Text('Boxart', style: TextStyle(fontSize: 8.r)),
+                selected: _downloadBoxart,
+                onSelected: (v) => setState(() => _downloadBoxart = v),
+              ),
+              FilterChip(
+                label: Text('Wallpapers', style: TextStyle(fontSize: 8.r)),
+                selected: _downloadWallpapers,
+                onSelected: (v) => setState(() => _downloadWallpapers = v),
+              ),
+              FilterChip(
+                label: Text('Logos', style: TextStyle(fontSize: 8.r)),
+                selected: _downloadLogos,
+                onSelected: (v) => setState(() => _downloadLogos = v),
+              ),
+              FilterChip(
+                label: Text('Screenshots', style: TextStyle(fontSize: 8.r)),
+                selected: _downloadScreenshots,
+                onSelected: (v) => setState(() => _downloadScreenshots = v),
+              ),
+              FilterChip(
+                label: Text('Videos', style: TextStyle(fontSize: 8.r)),
+                selected: _downloadVideos,
+                onSelected: (v) => setState(() => _downloadVideos = v),
+              ),
+              FilterChip(
+                label: Text('Icons', style: TextStyle(fontSize: 8.r)),
+                selected: _downloadIcons,
+                onSelected: (v) => setState(() => _downloadIcons = v),
+              ),
+            ],
+          ),
+          SizedBox(height: 8.r),
+          Row(
+            children: [
+              ElevatedButton.icon(
+                onPressed: _saving ? null : _saveKeysAndOptions,
+                icon: Icon(Symbols.save_rounded, size: 14.r),
+                label: Text(
+                  _saving ? 'Saving...' : 'Save API Keys & Assets',
+                  style: TextStyle(fontSize: 9.r),
+                ),
+              ),
+              SizedBox(width: 8.r),
+              OutlinedButton.icon(
+                onPressed: () {
+                  UnifiedScraperService.scrapeAllRoms(
+                    context,
+                    context.read<ScrapingProvider>(),
+                  );
+                },
+                icon: Icon(Symbols.travel_explore_rounded, size: 14.r),
+                label: Text('Scrape All ROMs', style: TextStyle(fontSize: 9.r)),
+              ),
+            ],
+          ),
         ],
       ),
     );

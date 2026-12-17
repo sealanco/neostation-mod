@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:neostation/services/sfx_service.dart';
-import 'package:neostation/widgets/gamepad_glyph_image.dart';
 
 /// A specialized frosted-glass action button designed for high-density toolbars.
 ///
@@ -112,7 +111,7 @@ class GlassButton extends StatelessWidget {
                               size: 16.r,
                             ),
                           if (iconPath != null)
-                            GamepadGlyphImage(
+                            Image.asset(
                               iconPath!,
                               width: 16.r,
                               height: 16.r,
@@ -122,7 +121,7 @@ class GlassButton extends StatelessWidget {
                             ),
                           if (secondaryIconPath != null) ...[
                             SizedBox(width: 4.r),
-                            GamepadGlyphImage(
+                            Image.asset(
                               secondaryIconPath!,
                               width: 16.r,
                               height: 16.r,

@@ -79,7 +79,6 @@ import '../../themes/corner_radii.dart';
 import '../../utils/user_data_move_guard.dart';
 
 import 'package:neostation/services/metadata_provider_service.dart';
-import 'package:neostation/widgets/gamepad_glyph_image.dart';
 
 part 'my_games_list/gamepad_nav.dart';
 part 'my_games_list/context_menu.dart';
@@ -1524,7 +1523,7 @@ class _SystemGamesListState extends State<SystemGamesList> {
                             Colors.white,
                             BlendMode.srcIn,
                           ),
-                          child: GamepadGlyphImage(
+                          child: Image.asset(
                             'assets/images/gamepad/Xbox_B_button.png',
                             width: 18.r,
                             height: 18.r,

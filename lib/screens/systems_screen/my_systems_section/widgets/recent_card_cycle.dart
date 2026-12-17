@@ -6,8 +6,6 @@ import 'package:provider/provider.dart';
 
 import '../system_card.dart';
 
-import 'package:neostation/widgets/gamepad_glyph_image.dart';
-
 /// The systems screen's recent card, sliding between the recently played games
 /// [RecentGamesCycler] steps through, with a dot per game beneath the artwork.
 ///
@@ -163,7 +161,7 @@ class RecentCardControls extends StatelessWidget {
       // Wider than the glyph so it is a fair touch target on a small card.
       child: Padding(
         padding: EdgeInsets.symmetric(horizontal: 6.r, vertical: 4.r),
-        child: GamepadGlyphImage(
+        child: Image.asset(
           asset,
           width: 16.r,
           height: 16.r,
