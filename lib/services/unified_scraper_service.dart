@@ -112,6 +112,9 @@ class UnifiedScraperService {
           }
         } else {
           _log.d('TheGamesDB: no match for "$queryTitle" ($romName)');
+          if (!anySuccess) {
+            lastMessage = AppLocale.scrapeGameNotFound;
+          }
         }
       } catch (e) {
         _log.w('TheGamesDB step failed for $romName: $e');
@@ -141,6 +144,9 @@ class UnifiedScraperService {
           }
         } else {
           _log.d('SteamGridDB: no match for "$queryTitle" ($romName)');
+          if (!anySuccess) {
+            lastMessage = AppLocale.scrapeGameNotFound;
+          }
         }
       } catch (e) {
         _log.w('SteamGridDB step failed for $romName: $e');
@@ -148,9 +154,7 @@ class UnifiedScraperService {
     }
 
     if (anySuccess) {
-      if (lastMessage == AppLocale.scrapeGameNotFound) {
-        lastMessage = AppLocale.scrapeSuccessful;
-      }
+      lastMessage = AppLocale.scrapeSuccessful;
       await ScraperRepository.markGameFullyScraped(appSystemId, romName);
       onProgress?.call(lastMessage, 1.0);
       return {'success': true, 'message': lastMessage};

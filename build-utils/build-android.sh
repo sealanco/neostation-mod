@@ -57,7 +57,7 @@ fi
 # share a versionCode and never trip Android's downgrade check. Safe because
 # APKs ship through GitHub releases, not Play multi-APK.
 flutter build apk --release --split-per-abi \
-    --target-platform android-arm64,android-arm \
+    --target-platform android-arm64 \
     --android-project-arg=force-version-code-ignoring-abi=true \
     $ENV_ARG
 
@@ -72,7 +72,7 @@ mkdir -p "$PROJECT_ROOT/release"
 APK_DIR="$PROJECT_ROOT/build/app/outputs/flutter-apk"
 MISSING=0
 
-for ABI in arm64-v8a armeabi-v7a; do
+for ABI in arm64-v8a; do
     SOURCE_APK="$APK_DIR/app-$ABI-release.apk"
     DEST_APK="$PROJECT_ROOT/release/neostation-android-$ABI-$VERSION.apk"
 

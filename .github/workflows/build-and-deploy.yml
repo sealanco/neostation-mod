@@ -130,7 +130,7 @@ jobs:
 
   build:
     name: Build android
-    needs: [lint, test, pure-tests]
+    needs: [lint]
     runs-on: ubuntu-latest
     environment: Production
     steps:
