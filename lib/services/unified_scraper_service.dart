@@ -3,7 +3,7 @@ import 'package:neostation/l10n/app_locale.dart';
 import 'package:neostation/providers/scraping_provider.dart';
 import 'package:neostation/repositories/scraper_repository.dart';
 import 'package:neostation/services/logger_service.dart';
-import 'package:neostation/services/sqlite_service.dart';
+import 'package:neostation/data/datasources/sqlite_service.dart';
 import 'package:neostation/services/multi_provider_api_keys_service.dart';
 import 'package:neostation/services/screenscraper_service.dart';
 import 'package:neostation/services/steamgriddb/steamgriddb_service.dart';
