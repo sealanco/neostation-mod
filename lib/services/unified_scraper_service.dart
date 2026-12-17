@@ -78,6 +78,10 @@ class UnifiedScraperService {
     if (useTgdb) {
       onProgress?.call('TheGamesDB...', 0.55);
       try {
+        final matches = await TheGamesDbService.searchGames(
+          queryTitle,
+          systemHint: systemFolder,
+        );
         if (matches.isNotEmpty) {
           final top = matches.first;
           final mapped = TheGamesDbService.mapGameToMetadata(
@@ -108,9 +112,6 @@ class UnifiedScraperService {
         } else {
           _log.d('TheGamesDB: no match for "$queryTitle" ($romName)');
         }
-      } else {
-          _log.d('TheGamesDB: no match for "$queryTitle" ($romName)');
-        }
       } catch (e) {
         _log.w('TheGamesDB step failed for $romName: $e');
       }
@@ -119,6 +120,7 @@ class UnifiedScraperService {
     if (useSgdb) {
       onProgress?.call('SteamGridDB...', 0.85);
       try {
+        final sgdbMatches = await SteamGridDbService.searchGames(queryTitle);
         if (sgdbMatches.isNotEmpty) {
           final gameId = int.tryParse(
             sgdbMatches.first['id']?.toString() ?? '',
@@ -139,12 +141,7 @@ class UnifiedScraperService {
         } else {
           _log.d('SteamGridDB: no match for "$queryTitle" ($romName)');
         }
-      } else {
-          _log.d('SteamGridDB: no match for "$queryTitle" ($romName)');
-        } else {
-            _log.d('SteamGridDB: no match for \"$queryTitle\" ($romName)');
-          }
-              } catch (e) {
+      } catch (e) {
         _log.w('SteamGridDB step failed for $romName: $e');
       }
     }
