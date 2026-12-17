@@ -834,11 +834,19 @@ class _MultiProviderApiKeysPanelState
               ),
               SizedBox(width: 8.r),
               OutlinedButton.icon(
-                onPressed: () {
-                  UnifiedScraperService.scrapeAllRoms(
+                onPressed: () async {
+                  final started = await UnifiedScraperService.scrapeAllRoms(
                     context,
                     context.read<ScrapingProvider>(),
                   );
+                  if (!context.mounted) return;
+                  if (!started) {
+                    AppNotification.showNotification(
+                      context,
+                      'Could not start Scrape All ROMs. Check provider credentials/keys or logs.',
+                      type: NotificationType.error,
+                    );
+                  }
                 },
                 icon: Icon(Symbols.travel_explore_rounded, size: 14.r),
                 label: Text('Scrape All ROMs', style: TextStyle(fontSize: 9.r)),

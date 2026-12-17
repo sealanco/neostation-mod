@@ -110,6 +110,9 @@ class UnifiedScraperService {
             lastMessage = AppLocale.scrapeSuccessful;
           }
         }
+        } else {
+          _log.d('TheGamesDB: no match for "$queryTitle" ($romName)');
+        }
       } catch (e) {
         _log.w('TheGamesDB step failed for $romName: $e');
       }
@@ -137,6 +140,9 @@ class UnifiedScraperService {
             }
           }
         }
+        } else {
+          _log.d('SteamGridDB: no match for "$queryTitle" ($romName)');
+        }
       } catch (e) {
         _log.w('SteamGridDB step failed for $romName: $e');
       }
@@ -158,8 +164,16 @@ class UnifiedScraperService {
     ScrapingProvider scrapingProvider, {
     bool Function()? shouldCancel,
   }) async {
-    if (_isRunning) return false;
-    if (!await hasAnyAuthenticatedProvider()) return false;
+    if (_isRunning) {
+      _log.w('Multi-provider scrapeAllRoms ignored: already running.');
+      return false;
+    }
+    if (!await hasAnyAuthenticatedProvider()) {
+      _log.w(
+        'Multi-provider scrapeAllRoms aborted: no authenticated provider configured.',
+      );
+      return false;
+    }
 
     _isRunning = true;
     try {
@@ -186,6 +200,15 @@ class UnifiedScraperService {
             'titleName': rom['title_name']?.toString(),
           });
         }
+      }
+
+      _log.i(
+        'Multi-provider scrapeAllRoms queue built: mode=$scrapeMode, '
+        'systems=${systemMappings.length}, queue=${queue.length}',
+      );
+
+      if (!scrapingProvider.isScraping) {
+        scrapingProvider.startScraping(maxThreads: 1);
       }
 
       scrapingProvider.updateProgress(
@@ -242,6 +265,10 @@ class UnifiedScraperService {
           succeeded++;
         } else {
           failed++;
+          _log.w(
+            'Multi-provider scrapeAllRoms item failed: system=$appSystemId, '
+            'rom=${item['filename']}, message=${res['message']}',
+          );
         }
 
         scrapingProvider.markThreadCompleted(1);
