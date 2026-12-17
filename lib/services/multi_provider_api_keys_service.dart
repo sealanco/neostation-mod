@@ -116,15 +116,23 @@ class MultiProviderApiKeysService {
   static Future<List<String>> enabledAssetCategories() async {
     final cfg = await loadConfig();
     final categories = <String>[];
-    if (cfg['download_boxart'] as bool? ?? true) categories.add('boxart');
+    if (cfg['download_boxart'] as bool? ?? true) {
+      categories.add('boxart');
+    }
     if (cfg['download_wallpapers'] as bool? ?? true)
       categories.add('wallpapers');
-    if (cfg['download_logos'] as bool? ?? true) categories.add('logos');
+    if (cfg['download_logos'] as bool? ?? true) {
+      categories.add('logos');
+    }
     if (cfg['download_screenshots'] as bool? ?? true) {
       categories.add('screenshots');
     }
-    if (cfg['download_videos'] as bool? ?? true) categories.add('videos');
-    if (cfg['download_icons'] as bool? ?? true) categories.add('icons');
+    if (cfg['download_videos'] as bool? ?? true) {
+      categories.add('videos');
+    }
+    if (cfg['download_icons'] as bool? ?? true) {
+      categories.add('icons');
+    }
     return categories;
   }
 }

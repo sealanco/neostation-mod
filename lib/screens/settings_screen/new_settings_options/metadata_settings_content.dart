@@ -67,6 +67,8 @@ class MetadataSettingsContentState extends State<MetadataSettingsContent> {
       _mode = switch (active) {
         MetadataProviderKind.neoAssets => _Mode.neoAssets,
         MetadataProviderKind.screenScraper => _Mode.screenScraper,
+        MetadataProviderKind.theGamesDb ||
+        MetadataProviderKind.steamGridDb => _Mode.chooser,
         null => _Mode.chooser,
       };
     });
