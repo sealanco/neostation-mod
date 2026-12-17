@@ -3,6 +3,7 @@ import 'package:neostation/l10n/app_locale.dart';
 import 'package:neostation/providers/scraping_provider.dart';
 import 'package:neostation/repositories/scraper_repository.dart';
 import 'package:neostation/services/logger_service.dart';
+import 'package:neostation/services/sqlite_service.dart';
 import 'package:neostation/services/multi_provider_api_keys_service.dart';
 import 'package:neostation/services/screenscraper_service.dart';
 import 'package:neostation/services/steamgriddb/steamgriddb_service.dart';
@@ -147,6 +148,9 @@ class UnifiedScraperService {
     }
 
     if (anySuccess) {
+      if (lastMessage == AppLocale.scrapeGameNotFound) {
+        lastMessage = AppLocale.scrapeSuccessful;
+      }
       await ScraperRepository.markGameFullyScraped(appSystemId, romName);
       onProgress?.call(lastMessage, 1.0);
       return {'success': true, 'message': lastMessage};
@@ -178,7 +182,22 @@ class UnifiedScraperService {
       final scraperConfig = await ScraperRepository.getScraperConfig();
       final scrapeMode = scraperConfig['scrape_mode']?.toString() ?? 'new_only';
       final forceOverwrite = scrapeMode == 'all';
-      final systemMappings = await ScraperRepository.getSystemMappings();
+      var systemMappings = await ScraperRepository.getSystemMappings();
+      if (systemMappings.isEmpty) {
+        final db = await SqliteService.getDatabase();
+        systemMappings = await db.rawQuery('''
+          SELECT
+            id as app_system_id,
+            screenscraper_id as screenscraper_system_id,
+            folder_name as folder_name,
+            folder_name as primary_folder_name,
+            screenscraper_id as screenscraper_id,
+            real_name as real_name
+          FROM app_systems
+          WHERE folder_name IS NOT NULL
+            AND folder_name != ''
+        ''');
+      }
 
       final queue = <Map<String, dynamic>>[];
       for (final mapping in systemMappings) {
@@ -204,6 +223,11 @@ class UnifiedScraperService {
         'Multi-provider scrapeAllRoms queue built: mode=$scrapeMode, '
         'systems=${systemMappings.length}, queue=${queue.length}',
       );
+
+      if (queue.isEmpty) {
+        _log.w('Multi-provider scrapeAllRoms aborted: no ROMs in queue.');
+        return false;
+      }
 
       if (!scrapingProvider.isScraping) {
         scrapingProvider.startScraping(maxThreads: 1);
