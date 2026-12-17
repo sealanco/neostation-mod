@@ -1008,10 +1008,24 @@ class GamepadEventTranslator {
     return vendorId == '2020';
   }
 
+  static String? _normalizeVendorId(dynamic raw) {
+    if (raw == null) return null;
+    if (raw is int) {
+      return raw.toRadixString(16).padLeft(4, '0').toLowerCase();
+    }
+    final cleaned = raw.toString().trim().toLowerCase().replaceFirst('0x', '');
+    if (cleaned.isEmpty) return null;
+    return cleaned.length < 4 ? cleaned.padLeft(4, '0') : cleaned;
+  }
+
   /// The button-glyph style that matches [gamepadId]'s face-button labels.
   GamepadGlyphStyle glyphStyleFor(String gamepadId) =>
       GamepadGlyphs.isPlayStationController(
-        vendorId: _systemInfoCache[gamepadId]?['vendorId'] as String?,
+        vendorId: _normalizeVendorId(
+          _systemInfoCache[gamepadId]?['vendorId'] ??
+              _systemInfoCache[gamepadId]?['vid'] ??
+              _systemInfoCache[gamepadId]?['VID'],
+        ),
         name: _gamepadNameCache[gamepadId],
       )
       ? GamepadGlyphStyle.playstation
@@ -1019,9 +1033,17 @@ class GamepadEventTranslator {
 
   /// Checks if a gamepad is a Sony (PlayStation) device based on Vendor ID.
   bool _isSonyController(String gamepadId) {
-    final vendorId = (_systemInfoCache[gamepadId]?['vendorId'] as String?)
-        ?.toLowerCase();
-    return vendorId == '054c';
+    final vendorId = _normalizeVendorId(
+      _systemInfoCache[gamepadId]?['vendorId'] ??
+          _systemInfoCache[gamepadId]?['vid'] ??
+          _systemInfoCache[gamepadId]?['VID'],
+    );
+    if (vendorId == '054c') return true;
+    final name = _gamepadNameCache[gamepadId] ?? '';
+    return name.contains('dualsense') ||
+        name.contains('dualshock') ||
+        name.contains('playstation') ||
+        name.contains('sony');
   }
 
   /// Clears only the per-button press/release tracking, keeping the device

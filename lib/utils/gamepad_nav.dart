@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:gamepads/gamepads.dart';
 import 'package:window_manager/window_manager.dart';
+import 'package:neostation/services/global_notification_service.dart';
 import 'package:neostation/services/logger_service.dart';
 import 'package:neostation/services/sfx_service.dart';
 
@@ -390,6 +391,45 @@ class GamepadNavigation {
   String? _currentGamepadId;
   String? _currentGamepadName;
 
+  static final Set<String> _notifiedGamepadIds = <String>{};
+
+  static String? _normalizeVendorId(dynamic raw) {
+    if (raw == null) return null;
+    if (raw is int) {
+      return raw.toRadixString(16).padLeft(4, '0').toLowerCase();
+    }
+    final cleaned = raw.toString().trim().toLowerCase().replaceFirst('0x', '');
+    if (cleaned.isEmpty) return null;
+    return cleaned.length < 4 ? cleaned.padLeft(4, '0') : cleaned;
+  }
+
+  static void _notifyControllerConnectedOnBell(GamepadController gamepad) {
+    if (!_notifiedGamepadIds.add(gamepad.id)) return;
+
+    final rawVid =
+        gamepad.systemInfo['vendorId'] ??
+        gamepad.systemInfo['vid'] ??
+        gamepad.systemInfo['VID'];
+    final vid = _normalizeVendorId(rawVid);
+    final isPs = GamepadGlyphs.isPlayStationController(
+      vendorId: vid,
+      name: gamepad.name,
+    );
+    final label = gamepad.name.trim().isEmpty
+        ? 'Gamepad (${gamepad.id})'
+        : gamepad.name.trim();
+
+    GlobalNotificationService().show(
+      id: 'gamepad_connected_${gamepad.id}',
+      title: 'Controller connected',
+      message: isPs
+          ? 'PlayStation controller connected: $label'
+          : 'Controller connected: $label',
+      icon: Icons.sports_esports_rounded,
+      type: GlobalNotificationType.info,
+    );
+  }
+
   /// Which input the most recently used controller reports its West face
   /// button as, so button hints can show the glyph of the button to press.
   static final ValueNotifier<GamepadInputType> activeWestButton = ValueNotifier(
@@ -509,21 +549,36 @@ class GamepadNavigation {
         _currentGamepadId = firstGamepad.id;
         _currentGamepadName = firstGamepad.name;
 
-        _translator.updateGamepadSystemInfo(
-          firstGamepad.id,
-          firstGamepad.systemInfo,
-        );
-        _translator.updateGamepadName(firstGamepad.id, firstGamepad.name);
-        activeWestButton.value = _translator.westButtonFor(firstGamepad.id);
-        GamepadGlyphs.style.value = _translator.glyphStyleFor(firstGamepad.id);
-
-        if (Platform.isLinux) {
-          final connectionType = firstGamepad.deviceInfo.connectionType;
-          _translator.updateGamepadConnectionType(
-            firstGamepad.id,
-            connectionType,
-          );
+        final activeIds = <String>{};
+        var hasPlayStation = false;
+        for (final g in gamepads) {
+          activeIds.add(g.id);
+          _translator.updateGamepadSystemInfo(g.id, g.systemInfo);
+          _translator.updateGamepadName(g.id, g.name);
+          if (Platform.isLinux) {
+            _translator.updateGamepadConnectionType(
+              g.id,
+              g.deviceInfo.connectionType,
+            );
+          }
+          final rawVid =
+              g.systemInfo['vendorId'] ??
+              g.systemInfo['vid'] ??
+              g.systemInfo['VID'];
+          if (GamepadGlyphs.isPlayStationController(
+            vendorId: _normalizeVendorId(rawVid),
+            name: g.name,
+          )) {
+            hasPlayStation = true;
+          }
+          _notifyControllerConnectedOnBell(g);
         }
+        _notifiedGamepadIds.retainAll(activeIds);
+
+        activeWestButton.value = _translator.westButtonFor(firstGamepad.id);
+        GamepadGlyphs.style.value = hasPlayStation
+            ? GamepadGlyphStyle.playstation
+            : _translator.glyphStyleFor(firstGamepad.id);
       }
     } catch (e) {
       _log.e('[GamepadNavigation] Error initializing gamepad info: $e');
@@ -542,7 +597,18 @@ class GamepadNavigation {
       _translator.updateGamepadSystemInfo(gamepadId, gamepad.systemInfo);
       _translator.updateGamepadName(gamepadId, gamepad.name);
       activeWestButton.value = _translator.westButtonFor(gamepadId);
-      GamepadGlyphs.style.value = _translator.glyphStyleFor(gamepadId);
+      final rawVid =
+          gamepad.systemInfo['vendorId'] ??
+          gamepad.systemInfo['vid'] ??
+          gamepad.systemInfo['VID'];
+      final isPs = GamepadGlyphs.isPlayStationController(
+        vendorId: _normalizeVendorId(rawVid),
+        name: gamepad.name,
+      );
+      GamepadGlyphs.style.value = isPs
+          ? GamepadGlyphStyle.playstation
+          : _translator.glyphStyleFor(gamepadId);
+      _notifyControllerConnectedOnBell(gamepad);
       final connectionType = gamepad.deviceInfo.connectionType;
       _translator.updateGamepadConnectionType(gamepadId, connectionType);
       _currentGamepadName = gamepad.name;
