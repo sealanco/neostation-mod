@@ -142,8 +142,10 @@ class UnifiedScraperService {
         }
         } else {
           _log.d('SteamGridDB: no match for "$queryTitle" ($romName)');
-        }
-      } catch (e) {
+        } else {
+            _log.d('SteamGridDB: no match for \"$queryTitle\" ($romName)');
+          }
+              } catch (e) {
         _log.w('SteamGridDB step failed for $romName: $e');
       }
     }
