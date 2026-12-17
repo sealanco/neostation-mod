@@ -16,8 +16,7 @@ class ExtraScraperKeysRepository {
     }
   }
 
-  static Future<void> write(String name, String value) =>
-      value.trim().isEmpty
+  static Future<void> write(String name, String value) => value.trim().isEmpty
       ? CredentialStore.delete(name)
       : CredentialStore.write(name, value.trim());
 }

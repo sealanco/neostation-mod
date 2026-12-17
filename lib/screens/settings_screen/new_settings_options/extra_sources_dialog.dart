@@ -63,9 +63,7 @@ class _ExtraSourcesDialogState extends State<ExtraSourcesDialog> {
       if (ok) await _save();
       _show(ok ? '$name: key works and is saved.' : '$name: test failed.');
     } catch (e) {
-      _show(
-        e is ExtraSourceRefused ? '$e' : '$name: could not connect.',
-      );
+      _show(e is ExtraSourceRefused ? '$e' : '$name: could not connect.');
     }
   }
 
