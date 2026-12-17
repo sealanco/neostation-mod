@@ -264,7 +264,7 @@ class UnifiedScraperService {
         } else {
           failed++;
           _log.w(
-            'Multi-provider scrapeAllRoms item failed: system=$appSystemId, '
+            'Multi-provider scrapeAllRoms item failed: system=${item['appSystemId']}, '
             'rom=${item['filename']}, message=${res['message']}',
           );
         }
