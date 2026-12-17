@@ -119,8 +119,9 @@ class MultiProviderApiKeysService {
     if (cfg['download_boxart'] as bool? ?? true) {
       categories.add('boxart');
     }
-    if (cfg['download_wallpapers'] as bool? ?? true)
+    if (cfg['download_wallpapers'] as bool? ?? true) {
       categories.add('wallpapers');
+    }
     if (cfg['download_logos'] as bool? ?? true) {
       categories.add('logos');
     }
